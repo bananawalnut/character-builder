@@ -1,0 +1,1143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://character-kit.local/schema/character-pack.schema.json",
+  "title": "Portable Character or Object Pack",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "name",
+    "kind",
+    "runtime",
+    "entrypoints",
+    "files",
+    "integrity",
+    "creator"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "packType": {
+      "enum": [
+        "character",
+        "object"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[._-][a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "2d-sprite",
+        "2d-skeletal",
+        "2d-hybrid",
+        "2d-object"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "stage",
+        "renderMode",
+        "pixelsPerUnit",
+        "origin"
+      ],
+      "properties": {
+        "stage": {
+          "enum": [
+            "concept",
+            "runtime-art",
+            "animated"
+          ]
+        },
+        "renderMode": {
+          "enum": [
+            "model-sheet",
+            "sprite",
+            "skeletal-2d",
+            "hybrid-2d",
+            "object-sprite"
+          ]
+        },
+        "pixelsPerUnit": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "origin": {
+          "enum": [
+            "bottom-center",
+            "center",
+            "top-left"
+          ]
+        },
+        "interfaceClass": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "id",
+            "version"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "entrypoints": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "preview"
+      ],
+      "properties": {
+        "preview": {
+          "$ref": "#/$defs/safePath"
+        },
+        "rig": {
+          "$ref": "#/$defs/safePath"
+        },
+        "animations": {
+          "$ref": "#/$defs/safePath"
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "label",
+              "asset",
+              "region"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "facingDegrees": {
+                "type": "number"
+              },
+              "asset": {
+                "$ref": "#/$defs/safePath"
+              },
+              "region": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "x": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "y": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "production": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "phase",
+        "sourcePolicy",
+        "vectorization",
+        "requiredViews"
+      ],
+      "properties": {
+        "strategy": {
+          "const": "bitmap-first"
+        },
+        "phase": {
+          "enum": [
+            "bitmap-turnaround",
+            "rig-planning",
+            "vectorization",
+            "animation"
+          ]
+        },
+        "sourcePolicy": {
+          "const": "source-faithful-bitmap"
+        },
+        "turnaroundAssetDirectory": {
+          "$ref": "#/$defs/safePath"
+        },
+        "vectorization": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "unlockWhen"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "blocked",
+                "ready",
+                "complete"
+              ]
+            },
+            "unlockWhen": {
+              "enum": [
+                "all-required-views-approved",
+                "all-required-poses-approved"
+              ]
+            }
+          }
+        },
+        "requiredViews": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "facingDegrees",
+              "status"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "facingDegrees": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 360
+              },
+              "status": {
+                "enum": [
+                  "planned",
+                  "draft",
+                  "review",
+                  "approved"
+                ]
+              },
+              "pose": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              }
+            }
+          }
+        },
+        "turnaroundSets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "poseMode",
+              "startDegrees",
+              "incrementDegrees",
+              "viewIds"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "poseMode": {
+                "enum": [
+                  "standing",
+                  "seated"
+                ]
+              },
+              "startDegrees": {
+                "type": "integer",
+                "minimum": 0,
+                "exclusiveMaximum": 360
+              },
+              "incrementDegrees": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 360
+              },
+              "positiveDirection": {
+                "enum": [
+                  "screen-right",
+                  "screen-left",
+                  "viewer-orbit-right"
+                ]
+              },
+              "viewIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                }
+              }
+            }
+          }
+        },
+        "animationSets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "label",
+              "assetDirectory",
+              "minPoses",
+              "maxPoses",
+              "targetPoses",
+              "playback",
+              "poseIds"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assetDirectory": {
+                "$ref": "#/$defs/safePath"
+              },
+              "minPoses": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxPoses": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "targetPoses": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "playback": {
+                "enum": [
+                  "loop",
+                  "once"
+                ]
+              },
+              "direction": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "facingDegrees",
+                  "travelVector"
+                ],
+                "properties": {
+                  "id": {
+                    "enum": [
+                      "left",
+                      "right",
+                      "forward",
+                      "backward"
+                    ]
+                  },
+                  "facingDegrees": {
+                    "type": "number",
+                    "minimum": 0,
+                    "exclusiveMaximum": 360
+                  },
+                  "travelVector": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "x",
+                      "y"
+                    ],
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": -1,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                }
+              },
+              "poseIds": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]*$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "poses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "label",
+          "asset",
+          "facingDegrees",
+          "anchor",
+          "dimensions",
+          "background"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset": {
+            "$ref": "#/$defs/safePath"
+          },
+          "source": {
+            "$ref": "#/$defs/safePath"
+          },
+          "facingDegrees": {
+            "type": "number"
+          },
+          "anchor": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            ],
+            "items": false
+          },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "width",
+              "height"
+            ],
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "background": {
+            "enum": [
+              "transparent",
+              "opaque"
+            ]
+          }
+        }
+      }
+    },
+    "animations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "durationMs",
+          "loop"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "durationMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "kind": {
+            "enum": [
+              "frame-sequence"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "frames": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 128,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "poseId",
+                "durationMs"
+              ],
+              "properties": {
+                "poseId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "durationMs": {
+                  "type": "integer",
+                  "minimum": 16,
+                  "maximum": 120000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "skin",
+              "accessory",
+              "animation",
+              "expression",
+              "adapter"
+            ]
+          }
+        }
+      }
+    },
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "version"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "adapterTargets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "className",
+          "version",
+          "status",
+          "inclusion",
+          "enabledByDefault",
+          "cost",
+          "runtimeLicense",
+          "requires"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "className": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Za-z0-9]*Adapter$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "planned",
+              "blocked-license"
+            ]
+          },
+          "inclusion": {
+            "enum": [
+              "builtin",
+              "optional",
+              "external"
+            ]
+          },
+          "enabledByDefault": {
+            "type": "boolean"
+          },
+          "cost": {
+            "enum": [
+              "free",
+              "free-runtime",
+              "paid-license"
+            ]
+          },
+          "runtimeLicense": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "mediaType",
+          "role",
+          "bytes",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/safePath"
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "digests": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "blake3-256",
+              "sha2-256"
+            ],
+            "properties": {
+              "blake3-256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "sha2-256": {
+                "$ref": "#/$defs/sha256"
+              }
+            }
+          }
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "canonicalization",
+        "contentRoot"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "sha256",
+            "blake3-256"
+          ]
+        },
+        "canonicalization": {
+          "enum": [
+            "character-pack-file-table-v1",
+            "character-pack-file-table-v2"
+          ]
+        },
+        "contentRoot": {
+          "$ref": "#/$defs/sha256"
+        },
+        "legacy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "canonicalization",
+            "contentRoot"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "canonicalization": {
+              "const": "character-pack-file-table-v1"
+            },
+            "contentRoot": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    },
+    "proofs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "statement",
+        "dregg",
+        "authenticity"
+      ],
+      "properties": {
+        "version": {
+          "const": "1.0"
+        },
+        "statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "domain",
+            "relation",
+            "subject",
+            "descriptor",
+            "commitment",
+            "digest"
+          ],
+          "properties": {
+            "domain": {
+              "enum": [
+                "dregg.character-pack.v1",
+                "dregg.portable-pack.v1"
+              ]
+            },
+            "relation": {
+              "enum": [
+                "character_pack_commitment_v1",
+                "portable_pack_commitment_v1"
+              ]
+            },
+            "subject": {
+              "type": "string",
+              "minLength": 1
+            },
+            "descriptor": {
+              "$ref": "#/$defs/commitment"
+            },
+            "commitment": {
+              "$ref": "#/$defs/commitment"
+            },
+            "digest": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "dregg": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "format",
+            "status",
+            "relation",
+            "statementDigest",
+            "requiredReceiptBindings",
+            "publicInputs"
+          ],
+          "properties": {
+            "format": {
+              "const": "dregg-semantic-receipt-v1"
+            },
+            "status": {
+              "enum": [
+                "unanchored",
+                "attached-unverified"
+              ]
+            },
+            "relation": {
+              "enum": [
+                "character_pack_commitment_v1",
+                "portable_pack_commitment_v1"
+              ]
+            },
+            "statementDigest": {
+              "$ref": "#/$defs/sha256"
+            },
+            "requiredReceiptBindings": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "old_root",
+                  "program_root",
+                  "vk8",
+                  "proof",
+                  "new_root",
+                  "result",
+                  "turn_index",
+                  "epoch"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 8,
+              "maxItems": 8
+            },
+            "publicInputs": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "subject",
+                "descriptor",
+                "commitment",
+                "statementDigest"
+              ],
+              "properties": {
+                "subject": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "descriptor": {
+                  "$ref": "#/$defs/commitment"
+                },
+                "commitment": {
+                  "$ref": "#/$defs/commitment"
+                },
+                "statementDigest": {
+                  "$ref": "#/$defs/sha256"
+                }
+              }
+            },
+            "receipt": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        },
+        "authenticity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "acceptedSuites",
+            "legacySuites"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "unsigned",
+                "attached-unverified"
+              ]
+            },
+            "acceptedSuites": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "ML-DSA-65",
+                  "SLH-DSA-SHAKE-128s"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "legacySuites": {
+              "type": "array",
+              "items": {
+                "const": "Ed25519"
+              },
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "class",
+        "interactionSchema",
+        "visuals"
+      ],
+      "properties": {
+        "class": {
+          "const": "InteractableObject"
+        },
+        "interactionSchema": {
+          "const": "object-interactions@0.1.0"
+        },
+        "initialState": {
+          "type": "object"
+        },
+        "visuals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": [
+              "id",
+              "asset",
+              "dimensions",
+              "default"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$"
+              },
+              "asset": {
+                "$ref": "#/$defs/safePath"
+              },
+              "default": {
+                "type": "boolean"
+              },
+              "dimensions": {
+                "type": "object",
+                "required": [
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "version",
+          "label",
+          "description",
+          "tier",
+          "disclosure",
+          "input",
+          "output",
+          "access",
+          "effects"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "tier": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "disclosure": {
+            "enum": [
+              "public",
+              "hidden-until-discovered"
+            ]
+          },
+          "input": {
+            "type": "object"
+          },
+          "output": {
+            "type": "object"
+          },
+          "access": {
+            "type": "object"
+          },
+          "effects": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "creator": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "displayName"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identifier": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "algorithm",
+            "publicKey",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "Ed25519"
+            },
+            "publicKey": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "safePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*\\\\).+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "commitment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "blake3-256"
+        },
+        "value": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    }
+  }
+}

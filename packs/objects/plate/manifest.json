@@ -1,0 +1,200 @@
+{
+  "$schema": "../../../schema/character-pack.schema.json",
+  "schemaVersion": "1.0",
+  "packType": "object",
+  "id": "character-kit.plate",
+  "version": "0.1.0",
+  "name": "Plate",
+  "kind": "2d-object",
+  "runtime": {
+    "stage": "runtime-art",
+    "renderMode": "object-sprite",
+    "pixelsPerUnit": 256,
+    "origin": "bottom-center",
+    "interfaceClass": "InteractableObject",
+    "adapter": {
+      "id": "web-object",
+      "version": "0.1.0"
+    }
+  },
+  "entrypoints": {
+    "preview": "assets/plate.png"
+  },
+  "presentation": {
+    "palette": [
+      "#304c94",
+      "#f0efe6"
+    ]
+  },
+  "object": {
+    "class": "InteractableObject",
+    "interactionSchema": "object-interactions@0.1.0",
+    "initialState": {
+      "lastPlacedItem": null
+    },
+    "visuals": [
+      {
+        "id": "decorative-oval",
+        "label": "Decorative oval plate",
+        "asset": "assets/plate.png",
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "default": true
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "id": "inspect",
+      "version": "1.0.0",
+      "label": "Inspect plate",
+      "description": "Examine the empty decorative plate.",
+      "tier": 0,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "emit",
+          "event": "plate.inspected"
+        }
+      ]
+    },
+    {
+      "id": "place-item",
+      "version": "1.0.0",
+      "label": "Place item",
+      "description": "Request that a registered source object be placed on the plate.",
+      "tier": 1,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sourceId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": [
+          {
+            "claim": "player.level",
+            "operator": ">=",
+            "value": 1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "emit",
+          "event": "plate.item-placement.requested"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/plate.png",
+      "mediaType": "image/png",
+      "role": "preview",
+      "bytes": 444595,
+      "sha256": "21992878b09954b16ca1bb4a51e827dd2e4b0bdaecbaf88e8390c28b224601fc",
+      "digests": {
+        "blake3-256": "53c197ada23cb8267ed44272d2aea744e7d549f6eb4a1d313a2157baeb3315fb",
+        "sha2-256": "21992878b09954b16ca1bb4a51e827dd2e4b0bdaecbaf88e8390c28b224601fc"
+      }
+    }
+  ],
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "character-pack-file-table-v2",
+    "contentRoot": "6af4d905db674857bc60e94acaf625141b15c0c328b38dc9e8a90bf13e36a314",
+    "legacy": {
+      "algorithm": "sha256",
+      "canonicalization": "character-pack-file-table-v1",
+      "contentRoot": "29d7e8af44fa3273c6df811377003c60dfcec4d341921fee4ac8b7da444b7bb1"
+    }
+  },
+  "creator": {
+    "displayName": "Creator not configured"
+  },
+  "provenance": {
+    "source": "User-supplied object model reference",
+    "method": "Reference-preserving bitmap isolation with chroma-key alpha removal",
+    "reviewStatus": "pending"
+  },
+  "proofs": {
+    "version": "1.0",
+    "statement": {
+      "domain": "dregg.portable-pack.v1",
+      "relation": "portable_pack_commitment_v1",
+      "subject": "character-kit.plate@0.1.0",
+      "descriptor": {
+        "algorithm": "blake3-256",
+        "value": "c9745efd97973f465647a40954e7e45a366bd87e942c1a5de620462a6e8285dc"
+      },
+      "commitment": {
+        "algorithm": "blake3-256",
+        "value": "6af4d905db674857bc60e94acaf625141b15c0c328b38dc9e8a90bf13e36a314"
+      },
+      "digest": "96a4fc5adc6893a6168c0977c2951e5c6074c37940a42aac893a7b4ec4c3a452"
+    },
+    "dregg": {
+      "format": "dregg-semantic-receipt-v1",
+      "status": "unanchored",
+      "relation": "portable_pack_commitment_v1",
+      "statementDigest": "96a4fc5adc6893a6168c0977c2951e5c6074c37940a42aac893a7b4ec4c3a452",
+      "requiredReceiptBindings": [
+        "old_root",
+        "program_root",
+        "vk8",
+        "proof",
+        "new_root",
+        "result",
+        "turn_index",
+        "epoch"
+      ],
+      "publicInputs": {
+        "subject": "character-kit.plate@0.1.0",
+        "descriptor": {
+          "algorithm": "blake3-256",
+          "value": "c9745efd97973f465647a40954e7e45a366bd87e942c1a5de620462a6e8285dc"
+        },
+        "commitment": {
+          "algorithm": "blake3-256",
+          "value": "6af4d905db674857bc60e94acaf625141b15c0c328b38dc9e8a90bf13e36a314"
+        },
+        "statementDigest": "96a4fc5adc6893a6168c0977c2951e5c6074c37940a42aac893a7b4ec4c3a452"
+      }
+    },
+    "authenticity": {
+      "status": "unsigned",
+      "acceptedSuites": [
+        "ML-DSA-65",
+        "SLH-DSA-SHAKE-128s"
+      ],
+      "legacySuites": [
+        "Ed25519"
+      ]
+    }
+  }
+}

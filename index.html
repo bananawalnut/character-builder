@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Local-first character and object pack generation, interaction, inspection, and verification."
+    />
+    <title>Character Kit · Character Builder</title>
+    <script>
+      if (window.location.protocol === "file:") {
+        const localApp = new URL("http://127.0.0.1:4173/");
+        localApp.search = window.location.search;
+        localApp.hash = window.location.hash;
+        window.location.replace(localApp.href);
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles.css?v=behavior-studio-20260810" />
+  </head>
+  <body>
+    <a class="skip-link" href="#foundry-workspace">Skip to pack workspace</a>
+    <div class="page-shell">
+      <header class="app-header">
+        <a class="wordmark" href="/" aria-label="Character Kit home">
+          <span class="wordmark__mark" aria-hidden="true">✦</span>
+          <span>Character Kit</span>
+        </a>
+        <div class="app-header__tools">
+          <nav class="app-nav" aria-label="Primary">
+            <a href="./index.html" aria-current="page">Foundry</a>
+            <a href="./docs.html">Technical specification</a>
+          </nav>
+          <div class="local-first">
+            <span class="local-first__dot" aria-hidden="true"></span>
+            Local-first
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Reusable character builder · alpha 01</p>
+            <h1 id="page-title">Build a character.<br />Bring it to life.</h1>
+          </div>
+          <p class="intro__copy">
+            Build and test portable 2D characters with verified packs, editable behavior,
+            and a shared Rust/WASM runtime. Starlight Cat is the first bundled example;
+            import your own pack to inspect and preview it locally.
+          </p>
+        </section>
+
+        <nav class="task-nav" aria-label="Foundry sections">
+          <a href="#foundry-workspace"><span>01</span> Pack</a>
+          <a href="#production"><span>02</span> Poses &amp; animation</a>
+          <a href="#gameplay-lab"><span>03</span> Playground</a>
+          <a href="#interface"><span>04</span> Interface</a>
+          <a href="./docs.html"><span>05</span> Specification</a>
+        </nav>
+
+        <p id="status-live" class="global-status" aria-live="polite" aria-atomic="true">
+          Bitmap preview ready · verifying the selected portable pack…
+        </p>
+
+        <section id="foundry-workspace" class="workspace" aria-label="Character pack workspace">
+          <aside class="control-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">Active pack</p>
+                <h2 id="character-name">Starlight Cat</h2>
+              </div>
+              <span id="character-version" class="version-chip">—</span>
+            </div>
+
+            <dl class="pack-facts">
+              <div>
+                <dt>Stage</dt>
+                <dd id="stage">—</dd>
+              </div>
+              <div>
+                <dt>Transfer size</dt>
+                <dd id="pack-size">—</dd>
+              </div>
+            </dl>
+
+            <section class="pack-browser" aria-labelledby="pack-browser-title">
+              <div class="pack-browser__heading">
+                <span id="pack-browser-title">Bundled collection</span>
+                <strong id="collection-status">Loading…</strong>
+              </div>
+              <div
+                id="bundled-packs"
+                class="pack-browser__tabs"
+                role="group"
+                aria-label="Choose a bundled portable pack"
+              ></div>
+            </section>
+
+            <div class="readiness">
+              <div class="readiness__heading">
+                <span>Pack readiness</span>
+                <strong id="readiness-label">Starting verifier</strong>
+              </div>
+              <div
+                id="readiness-progress"
+                class="progress-track"
+                role="progressbar"
+                aria-label="Bundled character verification"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                style="--progress: 0%"
+              >
+                <span></span>
+              </div>
+              <p id="stage-hint">Showing the bundled bitmap while local verification starts.</p>
+            </div>
+
+            <div class="actions">
+              <button id="load-bundled" class="button button--primary" type="button">
+                Load selected pack
+              </button>
+              <button id="import-pack" class="button button--secondary" type="button">
+                Import local folder
+              </button>
+              <input
+                id="pack-input"
+                class="visually-hidden"
+                type="file"
+                webkitdirectory
+                directory
+                multiple
+              />
+              <button id="install-pack" class="button button--quiet" type="button" disabled>
+                Save to this device
+              </button>
+              <small id="storage-hint" class="storage-hint">Storage size appears after verification.</small>
+            </div>
+
+            <div class="installed">
+              <h3>On this device</h3>
+              <ul id="installed-list"></ul>
+            </div>
+          </aside>
+
+          <section class="turnaround-stage" aria-labelledby="turnaround-viewer-title">
+            <div class="stage-toolbar">
+              <span id="stage-toolbar-label">Standalone model poses · 30° player</span>
+              <strong id="turnaround-viewer-title" class="pose-chip">Bundled preview · verifying</strong>
+            </div>
+            <div
+              id="turnaround-set-controls"
+              class="turnaround-set-controls"
+              aria-label="Turnaround pose set"
+            ></div>
+            <p id="turnaround-convention" class="turnaround-convention">
+              0° front · + angles: viewer orbits right · 90° nose screen-left
+            </p>
+            <div class="turnaround-canvas">
+              <img
+                id="turnaround-image"
+                src="./packs/starlight-cat/assets/poses/model-turnaround/seated/seated-000.png"
+                alt="Starlight Cat bundled bitmap preview"
+                width="1254"
+                height="1254"
+                decoding="async"
+                fetchpriority="high"
+              />
+              <span id="turnaround-angle" class="turnaround-angle">—</span>
+            </div>
+            <div class="turnaround-controls" aria-label="360 pose controls">
+              <button id="turnaround-previous" type="button" disabled>Previous</button>
+              <button id="turnaround-toggle" type="button" disabled>Rotate</button>
+              <button id="turnaround-next" type="button" disabled>Next</button>
+            </div>
+            <div id="turnaround-thumbnails" class="turnaround-thumbnails"></div>
+          </section>
+
+          <aside class="verification-panel">
+            <div class="verification-heading">
+              <p class="panel-kicker">Integrity and claim status</p>
+              <h2>Verification</h2>
+            </div>
+
+            <div class="verification-state">
+              <span id="root-status" class="state-pill">Waiting</span>
+              <span id="dregg-status" class="state-pill">Waiting</span>
+              <span id="pq-status" class="state-pill">Waiting</span>
+              <span id="creator-status" class="state-pill">Waiting</span>
+            </div>
+
+            <div class="hash-block">
+              <span>Primary content root</span>
+              <div>
+                <code id="content-hash">—</code>
+                <button id="copy-hash" type="button" aria-label="Copy content hash">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="hash-block">
+              <span>Expected-root source</span>
+              <div>
+                <code id="root-source">Bundled local catalog · not creator-anchored</code>
+              </div>
+            </div>
+
+            <div class="hash-block proof-statement">
+              <span>Pack descriptor</span>
+              <div>
+                <code id="descriptor-hash">—</code>
+              </div>
+            </div>
+
+            <div class="hash-block proof-statement">
+              <span>DREGG statement digest</span>
+              <div>
+                <code id="statement-hash">—</code>
+              </div>
+            </div>
+
+            <details class="asset-list">
+              <summary>
+                <span>Verified asset ledger</span>
+                <strong id="asset-summary">Waiting for files…</strong>
+              </summary>
+              <ul id="asset-checks"></ul>
+            </details>
+
+            <div class="trust-note">
+              <span aria-hidden="true">i</span>
+              <p>
+                BLAKE3 proves that loaded files match this manifest. A trusted creator,
+                wallet, registry, or chain anchor is still required to establish who
+                committed that manifest.
+              </p>
+            </div>
+          </aside>
+        </section>
+
+        <section
+          id="object-contract-panel"
+          class="object-contract-panel"
+          aria-labelledby="object-contract-title"
+          hidden
+        >
+          <header class="object-contract-panel__heading">
+            <div>
+              <p class="eyebrow">ObjectPack · disclosed interface</p>
+              <h2 id="object-contract-title">Callable object interactions</h2>
+            </div>
+            <div class="object-actor-context">
+              <label>
+                <span>Player level</span>
+                <input id="object-actor-level" type="range" min="0" max="10" step="1" value="0" />
+                <output id="object-actor-level-output">0</output>
+              </label>
+              <label>
+                <span>Permissions</span>
+                <input
+                  id="object-actor-permissions"
+                  type="text"
+                  placeholder="comma.separated.permissions"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+          </header>
+          <div class="object-visual-tabs" id="object-visual-tabs" aria-label="Object visual variants"></div>
+          <div id="object-interaction-list" class="object-interaction-list"></div>
+          <pre id="object-call-result" class="object-call-result" aria-live="polite">Select an available interaction to invoke it through Rust/WASM.</pre>
+        </section>
+
+        <section id="production" class="production-plan" aria-labelledby="production-title">
+          <div class="production-plan__sidebar">
+            <p class="eyebrow">Bitmap-first production</p>
+            <h2 id="production-title">Every bitmap pose is ready before vectors</h2>
+            <p class="production-plan__intro">
+              The original bitmap establishes the visual identity. Standing and seated
+              each contain 12 individual 30° poses. All 24 turnaround views are
+              approved. All 111 animation poses are individually addressable and all
+              21 sets are playable through the same bitmap adapter. The bitmap-first
+              production target is complete and the optional vector conversion gate
+              is now ready.
+            </p>
+            <aside class="production-runtime-preview" aria-label="Selected production preview">
+              <div class="stage-toolbar">
+                <span id="stage-mode">Model sheet · first pose</span>
+                <strong id="pose-label" class="pose-chip">Pose 01</strong>
+              </div>
+              <div class="canvas-frame canvas-frame--production">
+                <div
+                  id="character-mount"
+                  class="character-mount"
+                  aria-label="Selected transparent bitmap animation or pose"
+                >
+                  <img
+                    class="runtime-character-bitmap runtime-character-bitmap--bootstrap"
+                    src="./packs/starlight-cat/assets/poses/model-turnaround/seated/seated-000.png"
+                    alt="Starlight Cat bundled bitmap preview"
+                    width="1254"
+                    height="1254"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div id="animation-controls" class="animation-controls" aria-label="Animation playback">
+                <div class="animation-controls__clip">
+                  <span>Runtime clip</span>
+                  <strong id="runtime-clip">Static pose</strong>
+                </div>
+                <div class="animation-controls__actions">
+                  <button id="animation-play" type="button" disabled>Play</button>
+                  <button id="animation-restart" type="button" disabled>Restart</button>
+                  <label>
+                    <span>Speed</span>
+                    <select id="animation-speed" disabled>
+                      <option value="0.5">0.5×</option>
+                      <option value="1" selected>1×</option>
+                      <option value="1.5">1.5×</option>
+                      <option value="2">2×</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <div class="runtime-strip">
+                <span>Adapter <code id="runtime-adapter">—</code></span>
+                <span>State <code id="runtime-state">waiting</code></span>
+                <span>Frame <code id="runtime-frame">—</code></span>
+                <span>Asset <code id="pose-alpha">—</code></span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="production-workbench">
+            <div class="production-heading">
+              <div>
+                <span>Individual pose coverage</span>
+                <strong id="production-progress-label">0 / 0 approved</strong>
+              </div>
+              <span id="production-gate" class="state-pill">Waiting</span>
+            </div>
+            <div id="production-progress" class="progress-track" style="--progress: 0%">
+              <span></span>
+            </div>
+
+            <ol id="view-plan" class="view-plan"></ol>
+
+            <section class="animation-plan" aria-labelledby="animation-plan-title">
+              <div class="animation-plan__heading">
+                <div>
+                  <span>Animation production map</span>
+                  <strong id="animation-plan-title">Every frame is an individual pose</strong>
+                </div>
+                <p id="animation-plan-summary">Waiting for animation sets…</p>
+              </div>
+              <div id="animation-sets" class="animation-sets"></div>
+            </section>
+
+            <figure
+              class="animation-draft-library"
+              aria-labelledby="animation-draft-title"
+            >
+              <div class="animation-draft-library__heading">
+                <div>
+                  <span>Generated animation poses</span>
+                  <strong id="animation-draft-title">Loading bitmap pose sets</strong>
+                </div>
+                <span id="animation-draft-status" class="state-pill" data-state="pending">Loading</span>
+              </div>
+              <details class="animation-draft-disclosure">
+                <summary>Browse verified animation poses</summary>
+                <div
+                  id="animation-draft-sets"
+                  class="animation-draft-sets"
+                  aria-busy="true"
+                >
+                  <p class="animation-draft-sets__empty">Loading animation drafts…</p>
+                </div>
+              </details>
+              <figcaption>
+                Animation sets and individually addressable poses come from the active
+                verified pack. Generation drafts are retained privately.
+              </figcaption>
+            </figure>
+
+            <div class="adapter-planning">
+              <div class="adapter-planning__heading">
+                <div>
+                  <span>Optional export targets</span>
+                  <strong>Choose later without changing the canonical bitmap pack</strong>
+                </div>
+                <p>Selections are local planning preferences, not signed pack mutations.</p>
+              </div>
+              <ul id="adapter-targets" class="adapter-targets"></ul>
+              <p id="adapter-selection-summary" class="adapter-selection-summary">
+                Waiting for adapter targets…
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="gameplay-lab" class="gameplay-lab" aria-labelledby="gameplay-title">
+          <header class="gameplay-lab__heading">
+            <div>
+              <p class="eyebrow">Bitmap gameplay lab</p>
+              <h2 id="gameplay-title">Put the character in motion</h2>
+            </div>
+            <p>
+              A flat 2D demo frame for testing movement, sprite elevation, animation
+              selection, and nearby-object interactions. The adapted Player contracts
+              run in Rust/WASM while gameplay remains outside the immutable character pack.
+            </p>
+          </header>
+
+          <div
+            id="bitmap-game-demo"
+            class="bitmap-game-demo"
+            data-state="loading"
+            data-session-role="controller"
+          >
+            <div class="game-frame">
+              <div class="game-frame__toolbar">
+                <div>
+                  <span>Playable 2D bitmap scene</span>
+                  <strong>Signal garden · prototype 01</strong>
+                </div>
+                <div class="game-frame__badges" aria-label="Runtime status">
+                  <span>web-bitmap@0.1.0</span>
+                  <span>rust-wasm · bitmap-player-2d@0.7</span>
+                </div>
+                <div class="game-role-switch" aria-label="Choose how to enter the session">
+                  <span>Enter session as</span>
+                  <div>
+                    <button type="button" data-game-role="controller" aria-pressed="true">
+                      Control cat
+                    </button>
+                    <button type="button" data-game-role="visitor" aria-pressed="false">
+                      Interact with cat
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="game-arena"
+                data-game-ui="arena"
+                tabindex="0"
+                role="group"
+                aria-label="Flat 2D bitmap character scene with a bundle object shelf. Use WASD to move on two axes, Shift to run, Space to jump, C to sit or stand, and E to interact."
+              >
+                <div class="game-arena__field" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="game-arena__axis game-arena__axis--x" aria-hidden="true"></div>
+                <div class="game-arena__axis game-arena__axis--y" aria-hidden="true"></div>
+                <div
+                  class="game-scene-object-layer"
+                  data-game-ui="scene-objects"
+                  aria-label="Placed bundle objects"
+                ></div>
+
+                <button
+                  type="button"
+                  class="game-target"
+                  data-game-ui="target"
+                  data-near="false"
+                  data-registration="demo.signal-orb@0.1.0"
+                  aria-label="Registered draggable Signal orb"
+                >
+                  <span class="game-target__aura" aria-hidden="true"></span>
+                  <span class="game-target__orb" aria-hidden="true">✦</span>
+                  <strong data-game-ui="target-label">Signal orb</strong>
+                </button>
+
+                <button
+                  type="button"
+                  class="game-player"
+                  data-game-ui="player"
+                  data-facing="forward"
+                  tabindex="-1"
+                  aria-label="Interact with Starlight Cat"
+                >
+                  <div class="game-player__shadow" aria-hidden="true"></div>
+                  <div class="game-player__bitmap" data-game-ui="mount">
+                    <img
+                      class="runtime-character-bitmap runtime-character-bitmap--bootstrap"
+                      src="./packs/starlight-cat/assets/poses/model-turnaround/seated/seated-000.png"
+                      alt="Starlight Cat bundled bitmap preview"
+                      width="1254"
+                      height="1254"
+                      decoding="async"
+                    />
+                  </div>
+                </button>
+
+                <div class="game-hud" aria-label="Gameplay heads-up display">
+                  <div class="game-hud__identity">
+                    <span>PLAYER 01</span>
+                    <strong>Starlight Cat</strong>
+                  </div>
+                  <dl>
+                    <div>
+                      <dt>State</dt>
+                      <dd data-game-ui="motion">preview</dd>
+                    </div>
+                    <div>
+                      <dt>Clip</dt>
+                      <dd data-game-ui="clip">verifying</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <section class="game-object-hud" aria-label="Bundle objects">
+                  <div class="game-object-shelf" data-game-ui="object-shelf"></div>
+                </section>
+                <footer class="game-object-feedback" data-empty="true">
+                  <span data-game-ui="object-count">0 placed</span>
+                  <small data-game-ui="object-status">Waiting for ObjectPacks…</small>
+                  <button type="button" data-game-command="clear-objects" disabled>
+                    Clear objects
+                  </button>
+                </footer>
+
+                <p class="game-prompt" data-game-ui="prompt" data-active="false">
+                  Find Signal orb
+                </p>
+                <p class="game-visitor-hint" aria-hidden="true">
+                  Click the cat · or drag any registered bundle object onto it
+                </p>
+                <p class="game-focus-hint">Click “Focus arena” for keyboard controls</p>
+              </div>
+
+              <div class="game-controls" aria-label="Gameplay controls">
+                <div class="game-controls__dpad" aria-label="Movement pad">
+                  <button type="button" data-game-action="move_forward" aria-label="Move forward">W</button>
+                  <button type="button" data-game-action="strafe_left" aria-label="Move left">A</button>
+                  <button type="button" data-game-action="move_backward" aria-label="Move backward">S</button>
+                  <button type="button" data-game-action="strafe_right" aria-label="Move right">D</button>
+                </div>
+                <div class="game-controls__commands">
+                  <button type="button" data-game-command="focus">Focus arena</button>
+                  <button type="button" data-game-command="sprint" aria-pressed="false">Run · Shift</button>
+                  <button type="button" data-game-command="jump">Jump · Space</button>
+                  <button type="button" data-game-command="crouch">Sit / stand · C</button>
+                  <button type="button" data-game-command="interact" disabled>Interact · E</button>
+                  <button type="button" data-game-command="hud" aria-pressed="true">HUD · H</button>
+                  <button type="button" data-game-command="reset">Reset</button>
+                </div>
+              </div>
+              <p class="game-status" data-game-ui="status" aria-live="polite">
+                Character visible · verifying controls and animation assets…
+              </p>
+            </div>
+
+            <aside class="game-tuning" aria-label="Gameplay tuning panel">
+              <div class="game-tuning__heading">
+                <div>
+                  <span>Behavior Studio</span>
+                  <strong>Positions end every transition</strong>
+                </div>
+                <span class="state-pill" data-game-ui="behavior-draft-state">Loading profile</span>
+              </div>
+
+              <div class="behavior-profile-status" aria-label="Behavior profile status">
+                <div><span>Profile</span><code data-game-ui="behavior-profile-id">—</code></div>
+                <div><span>Draft root</span><code data-game-ui="behavior-profile-root">—</code></div>
+                <div><span>Pack</span><strong>unchanged</strong></div>
+              </div>
+
+              <nav class="behavior-tabs" aria-label="Behavior editors" role="tablist">
+                <button type="button" role="tab" aria-selected="true" data-behavior-tab="positions">Positions</button>
+                <button type="button" role="tab" aria-selected="false" data-behavior-tab="actions">Actions</button>
+                <button type="button" role="tab" aria-selected="false" data-behavior-tab="interactions">Interactions</button>
+                <button type="button" role="tab" aria-selected="false" data-behavior-tab="reactions">Reactions</button>
+              </nav>
+
+              <div class="behavior-panel" role="tabpanel" data-behavior-panel="positions">
+                <label>
+                  <span>Semantic position</span>
+                  <select data-game-ui="behavior-position-select" aria-label="Semantic position"></select>
+                </label>
+                <dl class="behavior-position-card">
+                  <div><dt>Posture</dt><dd data-game-ui="behavior-position-posture">—</dd></div>
+                  <div><dt>Hold</dt><dd data-game-ui="behavior-position-hold">—</dd></div>
+                  <div><dt>Facing variants</dt><dd data-game-ui="behavior-position-variants">—</dd></div>
+                  <div><dt>Runtime state</dt><dd data-game-ui="behavior-current-position">—</dd></div>
+                </dl>
+                <div class="behavior-variant-grid" data-game-ui="behavior-variant-grid"></div>
+              </div>
+
+              <div class="behavior-panel" role="tabpanel" data-behavior-panel="actions" hidden>
+                <label>
+                  <span>Selected machine transition</span>
+                  <select data-game-ui="behavior-transition-select" aria-label="Action transition"></select>
+                </label>
+                <dl class="behavior-position-card">
+                  <div><dt>From</dt><dd data-game-ui="behavior-transition-from-readout">—</dd></div>
+                  <div><dt>Terminal</dt><dd data-game-ui="behavior-transition-to-readout">—</dd></div>
+                  <div><dt>Mode</dt><dd data-game-ui="behavior-transition-mode-readout">—</dd></div>
+                  <div><dt>Animations</dt><dd data-game-ui="behavior-transition-clips-readout">—</dd></div>
+                </dl>
+                <a class="behavior-machine-link" href="#behavior-machine-editor">Open full state machine editor ↓</a>
+              </div>
+
+              <div class="behavior-panel" role="tabpanel" data-behavior-panel="interactions" hidden>
+                <label>
+                  <span>Callable character interaction</span>
+                  <select data-game-ui="behavior-interaction-select" aria-label="Callable interaction"></select>
+                </label>
+                <dl class="behavior-position-card">
+                  <div><dt>Canonical id</dt><dd><code data-game-ui="behavior-interaction-id">—</code></dd></div>
+                  <div><dt>Source</dt><dd data-game-ui="behavior-interaction-source">—</dd></div>
+                  <div><dt>Accepted from</dt><dd data-game-ui="behavior-interaction-from">—</dd></div>
+                  <div><dt>Terminal</dt><dd data-game-ui="behavior-interaction-terminal">—</dd></div>
+                </dl>
+                <button type="button" data-behavior-command="test-interaction">Test registered call</button>
+              </div>
+
+              <section class="game-reaction-editor behavior-panel" role="tabpanel" data-behavior-panel="reactions" aria-labelledby="reaction-editor-title" hidden>
+                <header>
+                  <div>
+                    <span>Functional reaction chain</span>
+                    <strong id="reaction-editor-title">Program default responses</strong>
+                  </div>
+                  <span class="state-pill" data-game-ui="reaction-schema">—</span>
+                </header>
+                <label>
+                  <span>Registered interaction</span>
+                  <select data-game-ui="reaction-interaction" aria-label="Reaction interaction"></select>
+                </label>
+                <ol class="game-reaction-editor__chain" data-game-ui="reaction-chain"></ol>
+                <div class="game-reaction-editor__add">
+                  <select data-game-ui="reaction-animation" aria-label="Animation to append"></select>
+                  <button type="button" data-reaction-command="add">Append</button>
+                </div>
+                <div class="game-reaction-editor__actions">
+                  <button type="button" data-reaction-command="run">Run chain</button>
+                  <button type="button" data-reaction-command="reset">Restore defaults</button>
+                </div>
+                <code data-game-ui="reaction-expression">on(—)</code>
+              </section>
+
+              <section class="behavior-selected-flow" aria-labelledby="behavior-flow-title">
+                <header>
+                  <span>Selected flow</span>
+                  <strong id="behavior-flow-title" data-game-ui="behavior-flow-title">—</strong>
+                </header>
+                <div class="behavior-flow" data-game-ui="behavior-flow"></div>
+                <p data-game-ui="behavior-validation">Waiting for the verified behavior profile…</p>
+              </section>
+
+              <div class="behavior-test-tray">
+                <button type="button" data-behavior-command="apply">Apply to preview</button>
+                <button type="button" data-behavior-command="test">Test trigger</button>
+                <button type="button" data-behavior-command="undo" disabled>Undo</button>
+                <button type="button" data-behavior-command="redo" disabled>Redo</button>
+                <button type="button" data-behavior-command="save">Save local draft</button>
+                <button type="button" data-behavior-command="reset">Reset draft</button>
+                <button type="button" data-behavior-command="export">Export JSON</button>
+              </div>
+
+              <details class="game-live-tuning">
+                <summary>Gameplay parameters and direct clip tests</summary>
+                <div class="game-settings">
+                  <label><span><strong>Walk speed</strong><output data-game-setting-output="moveSpeed">2.8 u/s</output></span><input data-game-setting="moveSpeed" type="range" min="0.5" max="8" step="0.1" value="2.8" /></label>
+                  <label><span><strong>Run multiplier</strong><output data-game-setting-output="sprintMultiplier">1.85×</output></span><input data-game-setting="sprintMultiplier" type="range" min="1" max="3" step="0.05" value="1.85" /></label>
+                  <label><span><strong>Jump force</strong><output data-game-setting-output="jumpVelocity">5.2 u/s</output></span><input data-game-setting="jumpVelocity" type="range" min="2" max="10" step="0.1" value="5.2" /></label>
+                  <label><span><strong>Gravity</strong><output data-game-setting-output="gravity">12 u/s²</output></span><input data-game-setting="gravity" type="range" min="4" max="24" step="1" value="12" /></label>
+                  <label><span><strong>Character scale</strong><output data-game-setting-output="characterScale">1.00×</output></span><input data-game-setting="characterScale" type="range" min="0.65" max="1.5" step="0.05" value="1" /></label>
+                </div>
+                <div class="game-animation-bank"><span>Direct animation triggers</span><div><button type="button" data-game-clip="idle-breathing">Idle</button><button type="button" data-game-clip="blink-look-around">Look</button><button type="button" data-game-clip="turn-around">Turn</button><button type="button" data-game-clip="tail-swish">Tail</button><button type="button" data-game-clip="grooming">Groom</button><button type="button" data-game-clip="happy">Happy</button><button type="button" data-game-clip="startled">Startled</button><button type="button" data-game-clip="annoyed">Annoyed</button></div></div>
+              </details>
+
+              <dl class="game-readout">
+                <div>
+                  <dt>2D position x/y · elevation</dt>
+                  <dd data-game-ui="position">—</dd>
+                </div>
+                <div>
+                  <dt>Bitmap frame</dt>
+                  <dd data-game-ui="frame">—</dd>
+                </div>
+              </dl>
+
+              <details class="game-contract" open>
+                <summary>
+                  <span>Player interface</span>
+                  <strong>Available action schemas</strong>
+                </summary>
+                <ol data-game-ui="schemas"></ol>
+              </details>
+
+              <details class="game-contract" open>
+                <summary>
+                  <span>Cat as IInteractable</span>
+                  <strong>Registered interactions</strong>
+                </summary>
+                <ol data-game-ui="registered-interactions"></ol>
+              </details>
+
+              <div class="game-event-panel">
+                <span>Interaction dispatch</span>
+                <ol data-game-ui="event-log">
+                  <li>No commands dispatched yet.</li>
+                </ol>
+              </div>
+            </aside>
+
+            <section id="behavior-machine-editor" class="behavior-machine-editor" aria-labelledby="behavior-machine-title">
+              <header class="behavior-machine-editor__heading">
+                <div>
+                  <span>Full animation state machine</span>
+                  <strong id="behavior-machine-title">Build positions and animation edges into one machine</strong>
+                </div>
+                <div class="behavior-machine-editor__summary">
+                  <span data-machine-ui="schema">—</span>
+                  <span data-machine-ui="count">—</span>
+                  <span data-machine-ui="validity">Waiting</span>
+                </div>
+              </header>
+              <div class="behavior-machine-toolbar" aria-label="Flowchart controls">
+                <div class="behavior-machine-legend" aria-label="Flowchart legend">
+                  <span><i data-kind="position"></i> Position</span>
+                  <span><i data-kind="transition"></i> Animation transition</span>
+                  <span><i data-kind="active"></i> Runtime active</span>
+                </div>
+                <div>
+                  <button type="button" data-machine-command="zoom-out" aria-label="Zoom out">−</button>
+                  <output data-machine-ui="zoom">100%</output>
+                  <button type="button" data-machine-command="zoom-in" aria-label="Zoom in">+</button>
+                  <button type="button" data-machine-command="reset-layout">Auto layout</button>
+                </div>
+              </div>
+              <div class="behavior-machine-palette" aria-label="Machine builder palette">
+                <div>
+                  <span>Position node</span>
+                  <select data-machine-ui="position-template" aria-label="Position template"></select>
+                  <button type="button" data-machine-command="add-position">Add position</button>
+                </div>
+                <div>
+                  <span>Animation edge</span>
+                  <select data-machine-ui="transition-template" aria-label="Animation transition template"></select>
+                  <button type="button" data-machine-command="add-transition">Add transition</button>
+                </div>
+                <div class="behavior-machine-palette__machine">
+                  <button type="button" data-machine-command="new-machine">New machine</button>
+                  <button type="button" data-machine-command="remove-selected">Remove selected</button>
+                  <button type="button" data-machine-command="restore-machine">Load verified template</button>
+                </div>
+              </div>
+              <div class="behavior-machine-editor__workspace" data-machine-ui="root">
+                <div class="behavior-machine-viewport" data-machine-ui="viewport" tabindex="0" aria-label="Editable animation state machine. Select or drag a node; arrow keys move the focused node.">
+                  <div class="behavior-machine-scene" data-machine-ui="scene">
+                    <svg data-machine-ui="edges" aria-hidden="true"></svg>
+                    <div class="behavior-machine-nodes" data-machine-ui="nodes"></div>
+                  </div>
+                </div>
+                <aside class="behavior-machine-inspector" aria-live="polite">
+                  <header>
+                    <div>
+                      <span data-machine-ui="selection-kind">Select a node</span>
+                      <strong data-machine-ui="selection-title">Machine inspector</strong>
+                    </div>
+                    <span class="state-pill" data-machine-ui="selection-state">—</span>
+                  </header>
+                  <section data-machine-panel="position" hidden>
+                    <dl class="behavior-machine-inspector__facts">
+                      <div><dt>Posture</dt><dd data-machine-ui="position-posture">—</dd></div>
+                      <div><dt>Hold</dt><dd data-machine-ui="position-hold">—</dd></div>
+                      <div><dt>Facing variants</dt><dd data-machine-ui="position-variants">—</dd></div>
+                      <div><dt>Machine role</dt><dd data-machine-ui="position-role">—</dd></div>
+                    </dl>
+                    <button type="button" data-machine-command="set-initial">Set as initial position</button>
+                  </section>
+                  <section data-machine-panel="transition" hidden>
+                    <label><span>From position</span><select data-machine-ui="transition-from"></select></label>
+                    <label><span>Terminal position</span><select data-machine-ui="transition-to"></select></label>
+                    <div class="behavior-machine-inspector__grid">
+                      <label><span>Mode</span><select data-machine-ui="transition-mode"><option>ambient</option><option>one-shot</option><option>sustained</option><option>composite</option></select></label>
+                      <label><span>Completion</span><select data-machine-ui="transition-completion"><option>clip.complete</option><option>sequence.complete</option><option>input.release</option><option>cancel</option></select></label>
+                    </div>
+                    <dl class="behavior-machine-inspector__facts">
+                      <div><dt>Trigger</dt><dd><code data-machine-ui="transition-trigger">—</code></dd></div>
+                      <div><dt>Animation chain</dt><dd data-machine-ui="transition-animations">—</dd></div>
+                      <div><dt>Interrupt</dt><dd data-machine-ui="transition-interrupt">—</dd></div>
+                      <div><dt>Guards</dt><dd data-machine-ui="transition-guards">—</dd></div>
+                    </dl>
+                    <div class="behavior-machine-inspector__connections">
+                      <button type="button" data-machine-command="connect-source">Pick source on canvas</button>
+                      <button type="button" data-machine-command="connect-terminal">Pick terminal on canvas</button>
+                    </div>
+                    <button type="button" data-machine-command="test-transition">Test transition in Rust</button>
+                  </section>
+                  <p class="behavior-machine-inspector__hint" data-machine-ui="hint">
+                    Select any position or transition to inspect the complete machine.
+                  </p>
+                </aside>
+              </div>
+              <footer class="behavior-machine-validation" aria-live="polite">
+                <span data-machine-ui="validation">Waiting for the verified BehaviorProfile…</span>
+                <strong>The canvas is authored topology; the palette is available capability.</strong>
+              </footer>
+            </section>
+          </div>
+        </section>
+
+        <section id="interface" class="character-interface" aria-labelledby="interface-title">
+          <div>
+            <p class="eyebrow">Adapter contract</p>
+            <h2 id="interface-title">One interface beneath every character</h2>
+            <p class="character-interface__intro">
+              These are the adapter and runtime interfaces implemented by the browser
+              client—not a simplified marketing subset. The active bitmap adapter now
+              exercises lifecycle, direct pose selection, frame changes, pause/resume,
+              restart, and speed through the same contract future game adapters will
+              implement.
+            </p>
+            <p class="character-interface__docs-link">
+              <a href="./docs.html#behavior-contract">Open the position and transition hierarchy →</a>
+            </p>
+          </div>
+          <details class="interface-disclosure">
+            <summary>
+              <span>Inspect the complete browser runtime hierarchy</span>
+              <small>Adapter, renderer, Rust traits, controller, reactions, and WASM bridge</small>
+            </summary>
+            <div class="interface-workbench">
+            <div class="contract-heading">
+              <div>
+                <span>Contract disclosure</span>
+                <strong>Web runtime API · 0.1</strong>
+              </div>
+              <p>
+                Selected implementation
+                <code id="contract-adapter">—</code>
+              </p>
+            </div>
+
+            <div class="contract-interfaces">
+              <article class="interface-card">
+                <header>
+                  <span>abstract class</span>
+                  <strong>CharacterAdapter</strong>
+                </header>
+                <pre><code>readonly id: string
+readonly version: string
+readonly renderModes: readonly string[]
+supports(
+  manifest: CharacterManifest
+): boolean
+                create(
+  pack: VerifiedPack,
+  mount: HTMLElement,
+  options?: CharacterRuntimeOptions
+): BaseCharacter</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>runtime interface</span>
+                  <strong>BaseCharacter</strong>
+                </header>
+                <pre><code>readonly classChain: readonly string[]
+readonly availableAnimations:
+  readonly AnimationClip[]
+mount(): Promise&lt;this&gt;
+play(clipId?: string): void
+setPose(poseId: string): void
+pause(): void
+resume(): void
+setSpeed(multiplier: number): void
+snapshot(): CharacterSnapshot
+dispose(): void</code></pre>
+              </article>
+
+              <article class="interface-card interface-card--wide">
+                <header>
+                  <span>state record</span>
+                  <strong>CharacterSnapshot</strong>
+                </header>
+                <pre><code>state: CharacterState
+speed: number
+clip: string | null
+classChain: readonly string[]
+pose?: string
+dimensions?: {
+  width: number
+  height: number
+}
+background?: "transparent" | "opaque"</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>Rust trait</span>
+                  <strong>IState</strong>
+                </header>
+                <pre><code>enter(): void
+update(): void
+exit(): void
+available_actions(): ActionMask</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>Rust trait</span>
+                  <strong>IInteractable</strong>
+                </header>
+                <pre><code>id(): string
+position(): Vec2
+radius(): number
+get_interactions(): InteractionId[]
+interact(request: InteractionRequest):
+  InteractionResult</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>configurable Rust target</span>
+                  <strong>InteractableObject</strong>
+                </header>
+                <pre><code>id: string
+register_interaction(
+  id: InteractionId,
+  tier: number,
+  minimum_level: number
+): InteractionResult
+get_interactions(): InteractionId[]
+interact(request: InteractionRequest):
+  InteractionResult
+implements IInteractable</code></pre>
+              </article>
+
+              <article class="interface-card interface-card--wide">
+                <header>
+                  <span>browser object boundary</span>
+                  <strong>InteractableObjectRuntime</strong>
+                </header>
+                <pre><code>pack: VerifiedObjectPack
+describeInteractions(actorContext):
+  DisclosedInteraction[]
+invokeInteraction(
+  namespacedId: string,
+  input: object,
+  actorContext: ActorContext
+): InteractionResult
+setVisual(visualId: string): Promise&lt;Visual&gt;
+snapshot(actorContext): ObjectSnapshot</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>stateful base</span>
+                  <strong>Entity&lt;S: IState&gt;</strong>
+                </header>
+                <pre><code>state: S
+pose: PlayerPose2D
+set_state(state: S): void
+get_state(): S
+update(): void
+implements IInteractable</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>command module</span>
+                  <strong>CommandRegistry</strong>
+                </header>
+                <pre><code>register(action: ActionId): void
+has(action: ActionId): boolean
+schemas_json(): string</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>2D Rust player</span>
+                  <strong>Player</strong>
+                </header>
+                <pre><code>entity: Entity&lt;GameplayState&gt;
+command_registry: CommandRegistry
+set_state(state: PlayerState2D): void
+get_state(): PlayerState2D
+get_interactions(): InteractionSchema[]
+get_registered_interactions():
+  CharacterInteraction[]
+act(action: PlayerAction): InteractionResult
+interact(data: InteractionData):
+  InteractionResult</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>functional reaction module</span>
+                  <strong>ReactionRegistry</strong>
+                </header>
+                <pre><code>ReactionChain::on(interaction)
+  .then(animation, duration)
+  .then(animation, duration)
+clear(interaction): InteractionResult
+append(interaction, step): InteractionResult
+queue(interaction): ReactionStep[]</code></pre>
+              </article>
+
+              <article class="interface-card interface-card--wide">
+                <header>
+                  <span>content-addressed behavior contract</span>
+                  <strong>BehaviorProfile</strong>
+                </header>
+                <pre><code>id + version + BLAKE3 contentRoot
+dependencies: CharacterPackRoot[]
+initialPosition: PositionId
+positions: CharacterPosition[]
+transitions: AnimationTransition[]
+reactions: ReactionPlan[]
+
+CharacterPosition {
+  hold: ClipId | PoseId
+  variants: FacingVariant[]
+  anchor + bounds
+}
+
+AnimationTransition {
+  fromPosition: PositionId
+  segments: AnimationSegment[]
+  terminal.positionId: PositionId
+}</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>bounded Rust compilation</span>
+                  <strong>BehaviorRegistry</strong>
+                </header>
+                <pre><code>definition(transition):
+  TransitionDefinition
+can_enter(transition, position): bool
+configure(
+  transition,
+  from,
+  terminal,
+  animationSegments
+): InteractionResult</code></pre>
+              </article>
+
+              <article class="interface-card">
+                <header>
+                  <span>Rust 2D composition</span>
+                  <strong>BitmapGameplayController</strong>
+                </header>
+<pre><code>setInput(action, active): void
+setSessionRole(controller | visitor): void
+setSprint(active): InteractionResult
+jump(): InteractionResult
+crouch(): InteractionResult
+interact(): InteractionResult
+receiveInteraction(data): InteractionResult
+on(interaction).then(clip).commit()
+playAnimation(clipId): InteractionResult
+playTransition(transitionId): InteractionResult
+positionState: CharacterPositionId
+activeTransition: AnimationTransitionId
+behaviorProfile: BehaviorProfile
+setConfig(key, value): number
+update(deltaMs): GameplaySnapshot
+reset(): void</code></pre>
+              </article>
+            </div>
+
+            <figure class="uml-panel">
+              <figcaption>
+                <span>UML · active browser path</span>
+                <p>
+                  Solid hollow arrows show class inheritance. Dashed hollow arrows
+                  show Rust trait realization; open arrows show composition and ABI use.
+                </p>
+              </figcaption>
+              <div class="uml-scroll">
+                <svg
+                  viewBox="0 0 1200 1060"
+                  role="img"
+                  aria-labelledby="uml-title uml-description"
+                >
+                  <title id="uml-title">Character adapter class diagram</title>
+                  <desc id="uml-description">
+                    The diagram shows the complete character renderer hierarchy and the
+                    active Rust player runtime. GameplayState realizes IState. Player,
+                    Entity, and DemoInteractable realize IInteractable. Player
+                    composes Entity and CommandRegistry. BitmapGameplayController owns
+                    Player, BehaviorRegistry, ReactionRegistry, and the Signal Orb target, selects
+                    StarlightCatPose animations, and is exposed to the browser demo
+                    through a narrow WebAssembly bridge.
+                  </desc>
+                  <defs>
+                    <marker
+                      id="uml-generalization"
+                      markerWidth="14"
+                      markerHeight="14"
+                      refX="12"
+                      refY="7"
+                      orient="auto"
+                      markerUnits="strokeWidth"
+                    >
+                      <path d="M 13 7 L 1 1 L 1 13 Z"></path>
+                    </marker>
+                    <marker
+                      id="uml-dependency"
+                      markerWidth="12"
+                      markerHeight="12"
+                      refX="11"
+                      refY="6"
+                      orient="auto"
+                      markerUnits="strokeWidth"
+                    >
+                      <path d="M 1 1 L 11 6 L 1 11"></path>
+                    </marker>
+                  </defs>
+
+                  <path
+                    class="uml-edge uml-edge--inheritance"
+                    d="M 410 100 L 310 100"
+                    marker-end="url(#uml-generalization)"
+                  ></path>
+                  <text class="uml-edge-label" x="360" y="88">extends</text>
+
+                  <path
+                    class="uml-edge uml-edge--dependency"
+                    d="M 550 160 C 550 220 930 205 930 290"
+                    marker-end="url(#uml-dependency)"
+                  ></path>
+                  <text class="uml-edge-label" x="716" y="205">creates</text>
+
+                  <path
+                    class="uml-edge uml-edge--inheritance"
+                    d="M 410 350 L 310 350"
+                    marker-end="url(#uml-generalization)"
+                  ></path>
+                  <text class="uml-edge-label" x="360" y="338">extends</text>
+
+                  <path
+                    class="uml-edge uml-edge--inheritance"
+                    d="M 790 350 L 690 350"
+                    marker-end="url(#uml-generalization)"
+                  ></path>
+                  <text class="uml-edge-label" x="740" y="338">extends</text>
+
+                  <path class="uml-edge uml-edge--realization" d="M 320 565 L 270 565" marker-end="url(#uml-generalization)"></path>
+                  <text class="uml-edge-label" x="295" y="551">implements</text>
+                  <path class="uml-edge uml-edge--realization" d="M 920 565 L 870 565" marker-end="url(#uml-generalization)"></path>
+                  <text class="uml-edge-label" x="895" y="551">implements</text>
+                  <path class="uml-edge uml-edge--realization" d="M 270 810 C 470 810 500 565 620 565" marker-end="url(#uml-generalization)"></path>
+                  <text class="uml-edge-label" x="470" y="700">implements</text>
+                  <path class="uml-edge uml-edge--realization" d="M 445 740 C 520 675 690 690 745 630" marker-end="url(#uml-generalization)"></path>
+                  <text class="uml-edge-label" x="588" y="672">implements</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 145 740 C 145 680 445 680 445 630" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="294" y="670">owns state</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 320 810 L 270 810" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="295" y="796">composes</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 570 810 L 620 810" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="595" y="796">owns</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 920 840 C 820 920 445 920 445 880" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="690" y="914">owns player</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 1045 740 L 1045 630" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="1090" y="688">owns target</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 1120 740 C 1180 610 1130 430 1070 370" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="1150" y="548">selects clips</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 970 880 C 820 925 145 900 145 950" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="520" y="914">owns reactions</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 1020 880 C 840 945 445 910 445 950" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="735" y="942">owns behavior</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 745 950 C 745 910 1045 920 1045 880" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="890" y="916">WASM ABI</text>
+                  <path class="uml-edge uml-edge--dependency" d="M 920 995 L 870 995" marker-end="url(#uml-dependency)"></path>
+                  <text class="uml-edge-label" x="895" y="981">uses</text>
+
+                  <g class="uml-node">
+                    <rect x="30" y="40" width="280" height="120"></rect>
+                    <text class="uml-node__stereotype" x="170" y="70">«abstract»</text>
+                    <text class="uml-node__name" x="170" y="96">CharacterAdapter</text>
+                    <line x1="30" y1="112" x2="310" y2="112"></line>
+                    <text class="uml-node__member" x="48" y="138">+ supports(manifest): boolean</text>
+                  </g>
+
+                  <g class="uml-node uml-node--active">
+                    <rect x="410" y="40" width="280" height="120"></rect>
+                    <text class="uml-node__stereotype" x="550" y="70">«adapter»</text>
+                    <text class="uml-node__name" x="550" y="96">WebBitmapAdapter</text>
+                    <line x1="410" y1="112" x2="690" y2="112"></line>
+                    <text class="uml-node__member" x="428" y="138">+ create(pack, mount, options?)</text>
+                  </g>
+
+                  <g class="uml-node">
+                    <rect x="30" y="290" width="280" height="120"></rect>
+                    <text class="uml-node__stereotype" x="170" y="320">«abstract»</text>
+                    <text class="uml-node__name" x="170" y="346">BaseCharacter</text>
+                    <line x1="30" y1="362" x2="310" y2="362"></line>
+                    <text class="uml-node__member" x="48" y="382">+ setPose(poseId): void</text>
+                    <text class="uml-node__member" x="48" y="402">+ snapshot(): CharacterSnapshot</text>
+                  </g>
+
+                  <g class="uml-node">
+                    <rect x="410" y="290" width="280" height="120"></rect>
+                    <text class="uml-node__stereotype" x="550" y="320">«renderer»</text>
+                    <text class="uml-node__name" x="550" y="346">BitmapPoseCharacter</text>
+                    <line x1="410" y1="362" x2="690" y2="362"></line>
+                    <text class="uml-node__member" x="428" y="382">+ mount(): Promise&lt;this&gt;</text>
+                    <text class="uml-node__member" x="428" y="402">+ setPose(poseId): void</text>
+                  </g>
+
+                  <g class="uml-node uml-node--active">
+                    <rect x="790" y="290" width="280" height="120"></rect>
+                    <text class="uml-node__stereotype" x="930" y="320">«character»</text>
+                    <text class="uml-node__name" x="930" y="346">StarlightCatPose</text>
+                    <line x1="790" y1="362" x2="1070" y2="362"></line>
+                    <text class="uml-node__member" x="808" y="388">frame-sequence playback</text>
+                  </g>
+
+                  <g class="uml-node uml-node--interface">
+                    <rect x="20" y="500" width="250" height="130"></rect>
+                    <text class="uml-node__stereotype" x="145" y="528">«Rust trait»</text>
+                    <text class="uml-node__name" x="145" y="553">IState</text>
+                    <line x1="20" y1="568" x2="270" y2="568"></line>
+                    <text class="uml-node__member" x="38" y="591">+ enter / update / exit</text>
+                    <text class="uml-node__member" x="38" y="612">+ available_actions()</text>
+                  </g>
+                  <g class="uml-node">
+                    <rect x="320" y="500" width="250" height="130"></rect>
+                    <text class="uml-node__stereotype" x="445" y="528">«state»</text>
+                    <text class="uml-node__name" x="445" y="553">GameplayState</text>
+                    <line x1="320" y1="568" x2="570" y2="568"></line>
+                    <text class="uml-node__member" x="338" y="595">+ available_actions()</text>
+                  </g>
+                  <g class="uml-node uml-node--interface">
+                    <rect x="620" y="500" width="250" height="130"></rect>
+                    <text class="uml-node__stereotype" x="745" y="528">«Rust trait»</text>
+                    <text class="uml-node__name" x="745" y="553">IInteractable</text>
+                    <line x1="620" y1="568" x2="870" y2="568"></line>
+                    <text class="uml-node__member" x="638" y="591">+ get_interactions()</text>
+                    <text class="uml-node__member" x="638" y="612">+ interact(request)</text>
+                  </g>
+                  <g class="uml-node">
+                    <rect x="920" y="500" width="250" height="130"></rect>
+                    <text class="uml-node__stereotype" x="1045" y="528">«demo target»</text>
+                    <text class="uml-node__name" x="1045" y="553">DemoInteractable</text>
+                    <line x1="920" y1="568" x2="1170" y2="568"></line>
+                    <text class="uml-node__member" x="938" y="591">+ position: Vec2</text>
+                    <text class="uml-node__member" x="938" y="612">+ interact(request)</text>
+                  </g>
+
+                  <g class="uml-node">
+                    <rect x="20" y="740" width="250" height="140"></rect>
+                    <text class="uml-node__stereotype" x="145" y="768">«stateful base»</text>
+                    <text class="uml-node__name" x="145" y="793">Entity&lt;S: IState&gt;</text>
+                    <line x1="20" y1="808" x2="270" y2="808"></line>
+                    <text class="uml-node__member" x="38" y="831">+ set_state(state)</text>
+                    <text class="uml-node__member" x="38" y="852">+ get_state()</text>
+                  </g>
+                  <g class="uml-node uml-node--active">
+                    <rect x="320" y="740" width="250" height="140"></rect>
+                    <text class="uml-node__stereotype" x="445" y="768">«2D player»</text>
+                    <text class="uml-node__name" x="445" y="793">Player</text>
+                    <line x1="320" y1="808" x2="570" y2="808"></line>
+                    <text class="uml-node__member" x="338" y="831">+ act(action)</text>
+                    <text class="uml-node__member" x="338" y="852">+ interact(data)</text>
+                  </g>
+                  <g class="uml-node">
+                    <rect x="620" y="740" width="250" height="140"></rect>
+                    <text class="uml-node__stereotype" x="745" y="768">«command module»</text>
+                    <text class="uml-node__name" x="745" y="793">CommandRegistry</text>
+                    <line x1="620" y1="808" x2="870" y2="808"></line>
+                    <text class="uml-node__member" x="638" y="831">+ register(action)</text>
+                    <text class="uml-node__member" x="638" y="852">+ schemas_json()</text>
+                  </g>
+                  <g class="uml-node uml-node--active">
+                    <rect x="920" y="740" width="250" height="140"></rect>
+                    <text class="uml-node__stereotype" x="1045" y="768">«Rust controller»</text>
+                    <text class="uml-node__name" x="1045" y="793">BitmapGameplayController</text>
+                    <line x1="920" y1="808" x2="1170" y2="808"></line>
+                    <text class="uml-node__member" x="938" y="831">+ update(delta_ms)</text>
+                    <text class="uml-node__member" x="938" y="852">+ receive_interaction(data)</text>
+                  </g>
+
+                  <g class="uml-node uml-node--active">
+                    <rect x="20" y="950" width="250" height="90"></rect>
+                    <text class="uml-node__stereotype" x="145" y="978">«reaction module»</text>
+                    <text class="uml-node__name" x="145" y="1003">ReactionRegistry</text>
+                    <line x1="20" y1="1018" x2="270" y2="1018"></line>
+                    <text class="uml-node__member" x="38" y="1037">on().then() · queue()</text>
+                  </g>
+                  <g class="uml-node">
+                    <rect x="320" y="950" width="250" height="90"></rect>
+                    <text class="uml-node__stereotype" x="445" y="978">«Rust module»</text>
+                    <text class="uml-node__name" x="445" y="1003">BehaviorRegistry</text>
+                    <line x1="320" y1="1018" x2="570" y2="1018"></line>
+                    <text class="uml-node__member" x="338" y="1037">positions · terminal edges</text>
+                  </g>
+
+                  <g class="uml-node">
+                    <rect x="620" y="950" width="250" height="90"></rect>
+                    <text class="uml-node__stereotype" x="745" y="978">«browser bridge»</text>
+                    <text class="uml-node__name" x="745" y="1003">WasmPlayerBridge</text>
+                    <line x1="620" y1="1018" x2="870" y2="1018"></line>
+                    <text class="uml-node__member" x="638" y="1037">thin DOM-safe ABI</text>
+                  </g>
+                  <g class="uml-node uml-node--active">
+                    <rect x="920" y="950" width="250" height="90"></rect>
+                    <text class="uml-node__stereotype" x="1045" y="978">«2D view»</text>
+                    <text class="uml-node__name" x="1045" y="1003">BitmapGameDemo</text>
+                    <line x1="920" y1="1018" x2="1170" y2="1018"></line>
+                    <text class="uml-node__member" x="938" y="1037">DOM input + bitmap render</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+
+            <div class="interface-readout">
+              <div>
+                <span>Current runtime chain</span>
+                <code id="runtime-class-chain">Waiting for runtime…</code>
+              </div>
+              <div>
+                <span>Event surface</span>
+                <code>ready · statechange · posechange · framechange · bonechange</code>
+              </div>
+            </div>
+
+            <div class="pose-inspector">
+              <div>
+                <span>Pose record</span>
+                <p>The sticky production preview plays the selected frame sequence or displays any authored standalone pose through the same adapter contract used by future games.</p>
+              </div>
+              <dl>
+                <div>
+                  <dt>Canvas</dt>
+                  <dd id="pose-dimensions">—</dd>
+                </div>
+                <div>
+                  <dt>Source</dt>
+                  <dd>Approved standalone bitmap</dd>
+                </div>
+                <div>
+                  <dt>Background</dt>
+                  <dd>Transparent alpha</dd>
+                </div>
+              </dl>
+            </div>
+            </div>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <script type="module">
+      if (window.location.protocol !== "file:") {
+        await import("./src/app.js?v=behavior-studio-20260810");
+      }
+    </script>
+  </body>
+</html>

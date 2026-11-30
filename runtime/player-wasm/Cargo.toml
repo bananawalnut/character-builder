@@ -1,0 +1,15 @@
+[package]
+name = "character-kit-player"
+version = "0.7.0"
+edition = "2021"
+description = "Dependency-free 2D bitmap player runtime compiled to WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

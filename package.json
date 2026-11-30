@@ -1,0 +1,30 @@
+{
+  "name": "character-builder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first 2D character builder and Rust/WASM runtime, with Starlight Cat as its first example.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build:player-wasm": "node scripts/build-player-wasm.mjs",
+    "prepare:pack": "node scripts/prepare-pack.mjs packs/starlight-cat",
+    "prepare:objects": "node scripts/prepare-pack.mjs packs/objects/cushion && node scripts/prepare-pack.mjs packs/objects/plate && node scripts/prepare-pack.mjs packs/objects/biscuit",
+    "prepare:collection": "node scripts/prepare-collection.mjs packs/starlight-cat/collection.json",
+    "verify:pack": "node scripts/verify-pack.mjs packs/starlight-cat",
+    "verify:behavior": "node scripts/verify-behavior-profile.mjs",
+    "verify:objects": "node scripts/verify-pack.mjs packs/objects/cushion && node scripts/verify-pack.mjs packs/objects/plate && node scripts/verify-pack.mjs packs/objects/biscuit",
+    "test:rust": "cargo test --manifest-path runtime/player-wasm/Cargo.toml",
+    "test": "node --test tests/*.test.mjs",
+    "check": "npm run test:rust && npm run build:player-wasm && npm run test && npm run verify:pack && npm run verify:objects && npm run verify:behavior"
+  },
+  "engines": {
+    "node": ">=20.20.0"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bananawalnut/character-builder.git"
+  }
+}

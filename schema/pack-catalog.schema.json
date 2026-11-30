@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://character-kit.local/schema/pack-catalog.schema.json",
+  "title": "Portable Pack Catalog",
+  "type": "object",
+  "required": ["schema", "collections", "packs"],
+  "properties": {
+    "schema": { "const": "portable-pack-catalog@0.1.0" },
+    "collections": { "type": "array" },
+    "packs": { "type": "array" }
+  }
+}

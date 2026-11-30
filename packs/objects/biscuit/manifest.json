@@ -1,0 +1,252 @@
+{
+  "$schema": "../../../schema/character-pack.schema.json",
+  "schemaVersion": "1.0",
+  "packType": "object",
+  "id": "character-kit.biscuit",
+  "version": "0.1.0",
+  "name": "Biscuit",
+  "kind": "2d-object",
+  "runtime": {
+    "stage": "runtime-art",
+    "renderMode": "object-sprite",
+    "pixelsPerUnit": 256,
+    "origin": "bottom-center",
+    "interfaceClass": "InteractableObject",
+    "adapter": {
+      "id": "web-object",
+      "version": "0.1.0"
+    }
+  },
+  "entrypoints": {
+    "preview": "assets/biscuit-square.png"
+  },
+  "presentation": {
+    "palette": [
+      "#304c94",
+      "#f0efe6"
+    ]
+  },
+  "object": {
+    "class": "InteractableObject",
+    "interactionSchema": "object-interactions@0.1.0",
+    "initialState": {
+      "held": false
+    },
+    "visuals": [
+      {
+        "id": "square",
+        "label": "Square biscuit",
+        "asset": "assets/biscuit-square.png",
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "default": true
+      },
+      {
+        "id": "oblong",
+        "label": "Oblong biscuit",
+        "asset": "assets/biscuit-oblong.png",
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "default": false
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "id": "inspect",
+      "version": "1.0.0",
+      "label": "Inspect biscuit",
+      "description": "Examine the biscuit and its current visual variant.",
+      "tier": 0,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "emit",
+          "event": "biscuit.inspected"
+        }
+      ]
+    },
+    {
+      "id": "pick-up",
+      "version": "1.0.0",
+      "label": "Pick up biscuit",
+      "description": "Request that the biscuit enter the actor's held-object flow.",
+      "tier": 0,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "set_state",
+          "path": "held",
+          "value": true
+        },
+        {
+          "type": "emit",
+          "event": "biscuit.pick-up.requested"
+        }
+      ]
+    },
+    {
+      "id": "offer",
+      "version": "1.0.0",
+      "label": "Offer biscuit",
+      "description": "Offer the biscuit to another registered entity.",
+      "tier": 2,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {
+          "targetId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "targetId"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": [
+          {
+            "claim": "player.level",
+            "operator": ">=",
+            "value": 2
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "emit",
+          "event": "biscuit.offer.requested"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/biscuit-square.png",
+      "mediaType": "image/png",
+      "role": "preview",
+      "bytes": 430698,
+      "sha256": "69e7bb07081c4e80089740536d6f31f38bb0d9d70d792fc388570c5935e3c132",
+      "digests": {
+        "blake3-256": "8a9b9f1c8cd31bdab8e5bf15f12b7f76cd4db90447c8b3d29fc9f7a93d5640a6",
+        "sha2-256": "69e7bb07081c4e80089740536d6f31f38bb0d9d70d792fc388570c5935e3c132"
+      }
+    },
+    {
+      "path": "assets/biscuit-oblong.png",
+      "mediaType": "image/png",
+      "role": "variant",
+      "bytes": 419218,
+      "sha256": "0cd0841968bc4d4d6689f6715a0dcf2ca1dbf390eb1e879bc48e668bfd293829",
+      "digests": {
+        "blake3-256": "340daf298e254a4e8aae05798571a0bbd4ef0e0291b1810f5bf3933d260c93c6",
+        "sha2-256": "0cd0841968bc4d4d6689f6715a0dcf2ca1dbf390eb1e879bc48e668bfd293829"
+      }
+    }
+  ],
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "character-pack-file-table-v2",
+    "contentRoot": "c09a5dfbcaff0f84243d10574ae7ee2bf7dd68fc75294ba6a3078385e3cdcc11",
+    "legacy": {
+      "algorithm": "sha256",
+      "canonicalization": "character-pack-file-table-v1",
+      "contentRoot": "b9ca3b185af8bec4879cd83b3b76054b59dce57e34c40e5b13e9268decf9ffdc"
+    }
+  },
+  "creator": {
+    "displayName": "Creator not configured"
+  },
+  "provenance": {
+    "source": "User-supplied object model reference",
+    "method": "Reference-preserving bitmap isolation with chroma-key alpha removal",
+    "reviewStatus": "pending"
+  },
+  "proofs": {
+    "version": "1.0",
+    "statement": {
+      "domain": "dregg.portable-pack.v1",
+      "relation": "portable_pack_commitment_v1",
+      "subject": "character-kit.biscuit@0.1.0",
+      "descriptor": {
+        "algorithm": "blake3-256",
+        "value": "67fe025e91342ee98331debd71059beea417bee2f28a297f56340b1470fd0808"
+      },
+      "commitment": {
+        "algorithm": "blake3-256",
+        "value": "c09a5dfbcaff0f84243d10574ae7ee2bf7dd68fc75294ba6a3078385e3cdcc11"
+      },
+      "digest": "6e9ada25cb50480543a12ee50ea5708291bcb33641b57b326b344bad419f2a9b"
+    },
+    "dregg": {
+      "format": "dregg-semantic-receipt-v1",
+      "status": "unanchored",
+      "relation": "portable_pack_commitment_v1",
+      "statementDigest": "6e9ada25cb50480543a12ee50ea5708291bcb33641b57b326b344bad419f2a9b",
+      "requiredReceiptBindings": [
+        "old_root",
+        "program_root",
+        "vk8",
+        "proof",
+        "new_root",
+        "result",
+        "turn_index",
+        "epoch"
+      ],
+      "publicInputs": {
+        "subject": "character-kit.biscuit@0.1.0",
+        "descriptor": {
+          "algorithm": "blake3-256",
+          "value": "67fe025e91342ee98331debd71059beea417bee2f28a297f56340b1470fd0808"
+        },
+        "commitment": {
+          "algorithm": "blake3-256",
+          "value": "c09a5dfbcaff0f84243d10574ae7ee2bf7dd68fc75294ba6a3078385e3cdcc11"
+        },
+        "statementDigest": "6e9ada25cb50480543a12ee50ea5708291bcb33641b57b326b344bad419f2a9b"
+      }
+    },
+    "authenticity": {
+      "status": "unsigned",
+      "acceptedSuites": [
+        "ML-DSA-65",
+        "SLH-DSA-SHAKE-128s"
+      ],
+      "legacySuites": [
+        "Ed25519"
+      ]
+    }
+  }
+}

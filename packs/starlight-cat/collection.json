@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schema/pack-collection.schema.json",
+  "schema": "portable-pack-collection@0.1.0",
+  "id": "character-kit.starlight-cat-room",
+  "version": "0.1.0",
+  "name": "Starlight Cat & Objects",
+  "members": [
+    {
+      "id": "character-kit.starlight-cat",
+      "version": "1.1.0",
+      "packType": "character",
+      "manifest": "manifest.json",
+      "contentRoot": "6d76265606b08b3a1157e9f88da0a8e211eacbf6290a3056ee872ceb6a353b8f",
+      "required": true
+    },
+    {
+      "id": "character-kit.cushion",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "../objects/cushion/manifest.json",
+      "contentRoot": "7dfb8e9c6d84e7eac3672757035c74f7c4cdcffc0bea7bbb29dac9f1b97d4263",
+      "required": false
+    },
+    {
+      "id": "character-kit.plate",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "../objects/plate/manifest.json",
+      "contentRoot": "6af4d905db674857bc60e94acaf625141b15c0c328b38dc9e8a90bf13e36a314",
+      "required": false
+    },
+    {
+      "id": "character-kit.biscuit",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "../objects/biscuit/manifest.json",
+      "contentRoot": "c09a5dfbcaff0f84243d10574ae7ee2bf7dd68fc75294ba6a3078385e3cdcc11",
+      "required": false
+    }
+  ],
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "pack-collection-members-v1",
+    "contentRoot": "a9836f302a1c80d899e26366d41cc25b07b6d2df23c13d9dac04c4741757afcc"
+  }
+}

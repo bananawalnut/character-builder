@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schema/behavior-profile.schema.json",
+  "schema": "behavior-profile@0.1.0",
+  "id": "character-kit.starlight-cat/behavior/default",
+  "version": "0.1.0",
+  "name": "Starlight Cat default behavior",
+  "dependencies": [
+    {
+      "packId": "character-kit.starlight-cat",
+      "version": "1.1.0",
+      "contentRoot": "6d76265606b08b3a1157e9f88da0a8e211eacbf6290a3056ee872ceb6a353b8f"
+    }
+  ],
+  "initialPosition": "standing",
+  "positions": [
+    {
+      "id": "standing",
+      "label": "Standing",
+      "posture": "standing",
+      "hold": { "clipId": "idle-breathing" },
+      "variants": [
+        { "facingDegrees": 0, "poseId": "standing-000" },
+        { "facingDegrees": 30, "poseId": "standing-030" },
+        { "facingDegrees": 60, "poseId": "standing-060" },
+        { "facingDegrees": 90, "poseId": "standing-090" },
+        { "facingDegrees": 120, "poseId": "standing-120" },
+        { "facingDegrees": 150, "poseId": "standing-150" },
+        { "facingDegrees": 180, "poseId": "standing-180" },
+        { "facingDegrees": 210, "poseId": "standing-210" },
+        { "facingDegrees": 240, "poseId": "standing-240" },
+        { "facingDegrees": 270, "poseId": "standing-270" },
+        { "facingDegrees": 300, "poseId": "standing-300" },
+        { "facingDegrees": 330, "poseId": "standing-330" }
+      ],
+      "anchor": { "x": 0.5, "y": 0.92 },
+      "bounds": { "width": 0.66, "height": 0.88 }
+    },
+    {
+      "id": "seated",
+      "label": "Seated",
+      "posture": "seated",
+      "hold": { "poseId": "seated-000" },
+      "variants": [
+        { "facingDegrees": 0, "poseId": "seated-000" },
+        { "facingDegrees": 30, "poseId": "seated-030" },
+        { "facingDegrees": 60, "poseId": "seated-060" },
+        { "facingDegrees": 90, "poseId": "seated-090" },
+        { "facingDegrees": 120, "poseId": "seated-120" },
+        { "facingDegrees": 150, "poseId": "seated-150" },
+        { "facingDegrees": 180, "poseId": "seated-180" },
+        { "facingDegrees": 210, "poseId": "seated-210" },
+        { "facingDegrees": 240, "poseId": "seated-240" },
+        { "facingDegrees": 270, "poseId": "seated-270" },
+        { "facingDegrees": 300, "poseId": "seated-300" },
+        { "facingDegrees": 330, "poseId": "seated-330" }
+      ],
+      "anchor": { "x": 0.5, "y": 0.92 },
+      "bounds": { "width": 0.7, "height": 0.86 }
+    }
+  ],
+  "transitions": [
+    { "id": "idle", "label": "Idle breathing", "mode": "ambient", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "ambient", "id": "character-kit.starlight-cat/ambient/idle@1.0.0", "runtimeId": "no_input" }, "segments": [{ "clipId": "idle-breathing", "role": "loop", "repeat": "while-trigger-active" }], "completion": "cancel", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "look", "label": "Blink / look around", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/look@1.0.0", "runtimeId": "look" }, "segments": [{ "clipId": "blink-look-around", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "sit-down", "label": "Sit down", "mode": "one-shot", "fromPosition": "standing", "toPosition": "seated", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/crouch@1.0.0", "runtimeId": "crouch" }, "segments": [{ "clipId": "sit-down", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "seated", "poseSource": "destination-variant", "facing": "preserve" }, "guards": ["player.grounded"], "interrupt": "defer" },
+    { "id": "stand-up", "label": "Stand up", "mode": "one-shot", "fromPosition": "seated", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/crouch@1.0.0", "runtimeId": "crouch_or_move" }, "segments": [{ "clipId": "stand-up", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "defer" },
+    { "id": "walk-left", "label": "Walk left", "mode": "sustained", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/move@1.0.0", "runtimeId": "strafe_left" }, "segments": [{ "clipId": "walk", "role": "loop", "repeat": "while-trigger-active" }], "completion": "input.release", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "interrupt": "cancel" },
+    { "id": "walk-right", "label": "Walk right", "mode": "sustained", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/move@1.0.0", "runtimeId": "strafe_right" }, "segments": [{ "clipId": "walk-right", "role": "loop", "repeat": "while-trigger-active" }], "completion": "input.release", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "interrupt": "cancel" },
+    { "id": "walk-forward", "label": "Walk forward / back", "mode": "sustained", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/move@1.0.0", "runtimeId": "move_forward_or_backward" }, "segments": [{ "clipId": "walk-forward", "role": "loop", "repeat": "while-trigger-active" }], "completion": "input.release", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "interrupt": "cancel" },
+    { "id": "run-left", "label": "Run left", "mode": "sustained", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/sprint@1.0.0", "runtimeId": "sprint_left" }, "segments": [{ "clipId": "run", "role": "loop", "repeat": "while-trigger-active" }], "completion": "input.release", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "interrupt": "cancel" },
+    { "id": "run-right", "label": "Run right", "mode": "sustained", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/sprint@1.0.0", "runtimeId": "sprint_right" }, "segments": [{ "clipId": "run-right", "role": "loop", "repeat": "while-trigger-active" }], "completion": "input.release", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "interrupt": "cancel" },
+    { "id": "jump-left", "label": "Jump left", "mode": "composite", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/jump@1.0.0", "runtimeId": "jump_left" }, "segments": [{ "clipId": "jump", "role": "rising", "repeat": "once" }, { "clipId": "fall", "role": "falling", "repeat": "once" }, { "clipId": "land", "role": "landing", "repeat": "once" }], "completion": "sequence.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "guards": ["player.grounded"], "interrupt": "defer" },
+    { "id": "jump-right", "label": "Jump right", "mode": "composite", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/jump@1.0.0", "runtimeId": "jump_right" }, "segments": [{ "clipId": "jump-right", "role": "rising", "repeat": "once" }, { "clipId": "fall-right", "role": "falling", "repeat": "once" }, { "clipId": "land-right", "role": "landing", "repeat": "once" }], "completion": "sequence.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "movement" }, "guards": ["player.grounded"], "interrupt": "defer" },
+    { "id": "turn-around", "label": "Turn around", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/turn@1.0.0", "runtimeId": "turn" }, "segments": [{ "clipId": "turn-around", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "opposite" }, "interrupt": "cancel" },
+    { "id": "tail-swish", "label": "Tail swish", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/tail@1.0.0", "runtimeId": "emote.tail" }, "segments": [{ "clipId": "tail-swish", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "grooming", "label": "Grooming", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/groom@1.0.0", "runtimeId": "emote.groom" }, "segments": [{ "clipId": "grooming", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "happy", "label": "Happy", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/happy@1.0.0", "runtimeId": "emote.happy" }, "segments": [{ "clipId": "happy", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "startled", "label": "Startled", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/startled@1.0.0", "runtimeId": "emote.startled" }, "segments": [{ "clipId": "startled", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" },
+    { "id": "annoyed", "label": "Annoyed", "mode": "one-shot", "fromPosition": "standing", "toPosition": "standing", "trigger": { "kind": "action", "id": "character-kit.starlight-cat/action/annoyed@1.0.0", "runtimeId": "emote.annoyed" }, "segments": [{ "clipId": "annoyed", "role": "transition", "repeat": "once" }], "completion": "clip.complete", "terminal": { "positionId": "standing", "poseSource": "destination-variant", "facing": "preserve" }, "interrupt": "cancel" }
+  ],
+  "reactions": [
+    { "id": "click-default", "interactionId": "character-kit.starlight-cat/interaction/click@1.0.0", "runtimeId": "character.click", "fromPosition": "standing", "steps": [{ "type": "play", "clipId": "blink-look-around" }, { "type": "play", "clipId": "happy" }, { "type": "return", "positionId": "standing" }], "terminal": { "positionId": "standing" } },
+    { "id": "registered-drop-default", "interactionId": "character-kit.starlight-cat/interaction/drop-registered@1.0.0", "runtimeId": "character.drop_registered", "fromPosition": "standing", "guards": ["source.registered"], "steps": [{ "type": "play", "clipId": "startled" }, { "type": "play", "clipId": "tail-swish" }, { "type": "return", "positionId": "standing" }], "terminal": { "positionId": "standing" } }
+  ],
+  "limits": { "maxReactionSteps": 8, "maxTransitionSegments": 4 },
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "behavior-profile-json-v1",
+    "contentRoot": "68224a210019acd6e6abcc6cd9feb881e3063a4813b1883261ec4379225669f4"
+  }
+}

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Technical specification for Character Kit portable character packs, object packs, interactions, verification, and Rust/WASM runtimes."
+    />
+    <title>Character Kit · Technical Specification</title>
+    <script>
+      if (window.location.protocol === "file:") {
+        window.location.replace("http://127.0.0.1:4173/docs.html");
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles.css?v=behavior-studio-20260810" />
+    <link rel="stylesheet" href="./src/docs.css?v=behavior-studio-20260810" />
+  </head>
+  <body>
+    <a class="skip-link" href="#scope">Skip to specification</a>
+    <div class="page-shell">
+      <header class="app-header">
+        <a class="wordmark" href="./index.html" aria-label="Character Kit home">
+          <span class="wordmark__mark" aria-hidden="true">✦</span>
+          <span>Character Kit</span>
+        </a>
+        <div class="app-header__tools">
+          <nav class="app-nav" aria-label="Primary">
+            <a href="./index.html">Foundry</a>
+            <a href="./docs.html" aria-current="page">Technical specification</a>
+          </nav>
+          <div class="local-first">
+            <span class="local-first__dot" aria-hidden="true"></span>
+            Local-first
+          </div>
+        </div>
+      </header>
+
+      <main class="spec-main">
+        <section class="spec-hero" aria-labelledby="spec-title">
+          <div>
+            <p class="eyebrow">Portable 2D entity contract</p>
+            <h1 id="spec-title">Technical<br />specification.</h1>
+          </div>
+          <div class="spec-hero__summary">
+            <p>
+              A normative map of the portable pack schema, real runtime hierarchy,
+              object interaction boundary, verification claims, and compatibility rules.
+              Character rendering and gameplay interaction are deliberately separate
+              systems joined only by explicit adapters.
+            </p>
+            <dl class="spec-versions">
+              <div><dt>Portable pack</dt><dd>schema 1.x</dd></div>
+              <div><dt>Object interactions</dt><dd>0.1.0</dd></div>
+              <div><dt>Rust/WASM runtime</dt><dd>0.7.0</dd></div>
+              <div><dt>Behavior profile</dt><dd>0.1.0</dd></div>
+              <div><dt>Specification</dt><dd>draft 0.2</dd></div>
+              <div><dt>Owner</dt><dd>Character Kit</dd></div>
+              <div><dt>Last updated</dt><dd>2026-08-10</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="spec-layout">
+          <aside class="spec-toc" aria-label="Specification contents">
+            <p class="panel-kicker">Contents</p>
+            <nav>
+              <a href="#scope">01 · Scope and invariants</a>
+              <a href="#pack-model">02 · Pack model</a>
+              <a href="#hierarchy">03 · Runtime hierarchy</a>
+              <a href="#behavior-contract">03B · Position and transition model</a>
+              <a href="#interaction-contract">04 · Interaction contract</a>
+              <a href="#call-lifecycle">05 · Call lifecycle</a>
+              <a href="#trust">06 · Verification claims</a>
+              <a href="#compatibility">07 · Compatibility</a>
+              <a href="#sources">08 · Normative sources</a>
+            </nav>
+          </aside>
+
+          <article class="spec-content">
+            <section id="scope" class="spec-section">
+              <div class="spec-section__heading">
+                <span>01</span>
+                <div>
+                  <p class="eyebrow">Scope and invariants</p>
+                  <h2>Portable data, host-owned execution.</h2>
+                </div>
+              </div>
+              <p class="spec-lede">
+                A pack is immutable, declarative content. It MAY describe a playable
+                character or a non-playable interactable object. It MUST NOT contain
+                executable gameplay scripts. A host verifies the pack, selects a declared
+                adapter, and invokes shared runtime code supplied outside the pack.
+              </p>
+              <div class="spec-callout">
+                <strong>Normative language</strong>
+                <p>
+                  The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be
+                  interpreted as requirement levels only when they appear in uppercase.
+                  Implementations claim conformance against a named schema and runtime ABI
+                  version, not against an unversioned web page.
+                </p>
+              </div>
+              <div class="spec-invariants">
+                <article><strong>Pack identity</strong><p><code>id + version + contentRoot</code> identifies exact bytes.</p></article>
+                <article><strong>Authorship</strong><p>A hash is not a creator signature; unsigned remains an explicit state.</p></article>
+                <article><strong>Execution</strong><p>Rust/WASM evaluates runtime calls; manifests only declare data and effects.</p></article>
+                <article><strong>Portability</strong><p>Engine adapters consume the same verified contract without rewriting it.</p></article>
+              </div>
+            </section>
+
+            <section id="pack-model" class="spec-section">
+              <div class="spec-section__heading">
+                <span>02</span>
+                <div>
+                  <p class="eyebrow">Pack model</p>
+                  <h2>Independent packs; optional aggregation.</h2>
+                </div>
+              </div>
+              <div class="spec-callout">
+                <strong>Aggregation is not inheritance.</strong>
+                <p>
+                  A <code>PackCollection</code> lists exact member roots. It does not own,
+                  merge, subclass, or make an ObjectPack dependent on a CharacterPack.
+                </p>
+              </div>
+              <div class="pack-model" role="img" aria-label="Pack catalog and collection relationship">
+                <article>
+                  <span>Discovery index</span>
+                  <strong>PackCatalog</strong>
+                  <code>portable-pack-catalog@0.1.0</code>
+                </article>
+                <span class="pack-model__arrow" aria-hidden="true">references →</span>
+                <article class="pack-model__collection">
+                  <span>Optional aggregate</span>
+                  <strong>PackCollection</strong>
+                  <code>BLAKE3(member table)</code>
+                </article>
+                <span class="pack-model__arrow" aria-hidden="true">exact roots →</span>
+                <div class="pack-model__members">
+                  <article><span>Playable</span><strong>CharacterPack</strong><code>packType: character</code></article>
+                  <article><span>Non-playable</span><strong>ObjectPack</strong><code>packType: object</code></article>
+                </div>
+              </div>
+              <table class="spec-table" tabindex="0" aria-label="Portable pack contracts">
+                <caption>Portable pack contracts and their runtime payloads</caption>
+                <thead><tr><th scope="col">Contract</th><th scope="col">Required identity</th><th scope="col">Runtime payload</th></tr></thead>
+                <tbody>
+                  <tr><td>CharacterPack</td><td><code>id, version, files, integrity</code></td><td>Poses, clips, adapter declaration</td></tr>
+                  <tr><td>ObjectPack</td><td><code>id, version, files, integrity</code></td><td>Visuals, initial state, interactions</td></tr>
+                  <tr><td>PackCollection</td><td><code>id, version, members, integrity</code></td><td>No asset bytes and no executable code</td></tr>
+                </tbody>
+              </table>
+              <div class="spec-callout">
+                <strong>The playground shelf is a collection consumer.</strong>
+                <p>
+                  It enumerates and independently verifies each ObjectPack, then exposes
+                  every declared visual as an addable 2D scene prop. Spawn positions are
+                  ephemeral host state: adding, dragging, or clearing an instance never
+                  rewrites a pack or its collection root. A visitor drop onto the cat carries
+                  the source pack's verified <code>&lt;pack-id&gt;@&lt;version&gt;</code> registration
+                  into <code>character.drop_registered</code>.
+                </p>
+              </div>
+            </section>
+
+            <section id="hierarchy" class="spec-section">
+              <div class="spec-section__heading">
+                <span>03</span>
+                <div>
+                  <p class="eyebrow">Runtime hierarchy</p>
+                  <h2>Inheritance, realization, and composition.</h2>
+                </div>
+              </div>
+              <div class="uml-legend" aria-label="UML notation legend">
+                <span><i class="uml-legend__line uml-legend__line--solid"></i> solid hollow triangle points to a base class</span>
+                <span><i class="uml-legend__line uml-legend__line--dashed"></i> dashed hollow triangle points to an implemented trait</span>
+                <span><i class="uml-legend__diamond"></i> filled diamond sits on the composing owner</span>
+                <span><i class="uml-legend__dependency"></i> dashed arrow points to a dependency</span>
+              </div>
+
+              <figure class="spec-uml">
+                <figcaption>
+                  <strong>Rust gameplay and interaction hierarchy</strong>
+                  <p>The arrowhead always points toward the parent or interface.</p>
+                </figcaption>
+                <div class="spec-uml__scroll" tabindex="0" aria-label="Scrollable runtime hierarchy diagram">
+                  <svg viewBox="0 0 1200 710" role="img" aria-labelledby="runtime-uml-title runtime-uml-desc">
+                    <title id="runtime-uml-title">Rust gameplay and interaction class diagram</title>
+                    <desc id="runtime-uml-desc">
+                      GameplayState implements IState. Entity, Player, DemoInteractable,
+                      and InteractableObject independently implement IInteractable. Player
+                      composes Entity. BitmapGameplayController composes Player and
+                      DemoInteractable. The WASM ABI depends on
+                      the controller and InteractableObject registries.
+                    </desc>
+                    <defs>
+                      <marker id="spec-triangle" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto" markerUnits="strokeWidth">
+                        <path d="M 13 7 L 1 1 L 1 13 Z"></path>
+                      </marker>
+                      <marker id="spec-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth">
+                        <path d="M 1 1 L 11 6 L 1 11"></path>
+                      </marker>
+                      <marker id="spec-diamond" markerWidth="18" markerHeight="12" refX="2" refY="6" orient="auto" markerUnits="strokeWidth">
+                        <path d="M 1 6 L 7 1 L 13 6 L 7 11 Z"></path>
+                      </marker>
+                    </defs>
+
+                    <path class="spec-edge spec-edge--realize" d="M 180 260 L 180 145" marker-end="url(#spec-triangle)"></path>
+                    <path class="spec-edge spec-edge--realize" d="M 395 260 C 395 185 520 190 520 145" marker-end="url(#spec-triangle)"></path>
+                    <path class="spec-edge spec-edge--realize" d="M 395 485 C 560 430 585 190 585 145" marker-end="url(#spec-triangle)"></path>
+                    <path class="spec-edge spec-edge--realize" d="M 690 260 C 690 190 650 185 650 145" marker-end="url(#spec-triangle)"></path>
+                    <path class="spec-edge spec-edge--realize" d="M 985 260 C 985 175 720 195 720 145" marker-end="url(#spec-triangle)"></path>
+                    <path class="spec-edge spec-edge--compose" d="M 395 475 L 395 385" marker-start="url(#spec-diamond)"></path>
+                    <path class="spec-edge spec-edge--compose" d="M 610 535 L 520 535" marker-start="url(#spec-diamond)"></path>
+                    <path class="spec-edge spec-edge--compose" d="M 735 475 L 735 385" marker-start="url(#spec-diamond)"></path>
+                    <path class="spec-edge spec-edge--dependency" d="M 1020 650 C 900 620 800 600 760 580" marker-end="url(#spec-arrow)"></path>
+                    <path class="spec-edge spec-edge--dependency" d="M 1050 650 L 1015 385" marker-end="url(#spec-arrow)"></path>
+
+                    <text class="spec-edge-label" x="211" y="207">realizes</text>
+                    <text class="spec-edge-label" x="448" y="206">realizes</text>
+                    <text class="spec-edge-label" x="600" y="412">realizes</text>
+                    <text class="spec-edge-label" x="746" y="206">realizes</text>
+                    <text class="spec-edge-label" x="942" y="191">realizes</text>
+                    <text class="spec-edge-label" x="427" y="438">composes</text>
+                    <text class="spec-edge-label" x="565" y="522">composes</text>
+                    <text class="spec-edge-label" x="778" y="438">composes</text>
+                    <text class="spec-edge-label" x="874" y="623">calls</text>
+                    <text class="spec-edge-label" x="1052" y="536">configures</text>
+
+                    <g class="spec-node spec-node--interface">
+                      <rect x="55" y="45" width="250" height="100"></rect>
+                      <text class="spec-node__type" x="180" y="74">«trait»</text>
+                      <text class="spec-node__name" x="180" y="104">IState</text>
+                      <text class="spec-node__member" x="75" y="130">enter · update · exit</text>
+                    </g>
+                    <g class="spec-node spec-node--interface">
+                      <rect x="430" y="45" width="300" height="100"></rect>
+                      <text class="spec-node__type" x="580" y="74">«trait»</text>
+                      <text class="spec-node__name" x="580" y="104">IInteractable</text>
+                      <text class="spec-node__member" x="450" y="130">get_interactions · interact</text>
+                    </g>
+                    <g class="spec-node"><rect x="55" y="260" width="250" height="125"></rect><text class="spec-node__type" x="180" y="289">«state»</text><text class="spec-node__name" x="180" y="319">GameplayState</text><text class="spec-node__member" x="75" y="350">available_actions()</text></g>
+                    <g class="spec-node"><rect x="330" y="260" width="250" height="125"></rect><text class="spec-node__type" x="455" y="289">«generic entity»</text><text class="spec-node__name" x="455" y="319">Entity&lt;S: IState&gt;</text><text class="spec-node__member" x="350" y="350">state · pose · traits</text></g>
+                    <g class="spec-node"><rect x="610" y="260" width="250" height="125"></rect><text class="spec-node__type" x="735" y="289">«test target»</text><text class="spec-node__name" x="735" y="319">DemoInteractable</text><text class="spec-node__member" x="630" y="350">Signal Orb fixture</text></g>
+                    <g class="spec-node spec-node--active"><rect x="890" y="260" width="250" height="125"></rect><text class="spec-node__type" x="1015" y="289">«object target»</text><text class="spec-node__name" x="1015" y="319">InteractableObject</text><text class="spec-node__member" x="910" y="350">dynamic registry · levels</text></g>
+                    <g class="spec-node spec-node--active"><rect x="270" y="475" width="250" height="110"></rect><text class="spec-node__type" x="395" y="504">«playable actor»</text><text class="spec-node__name" x="395" y="534">Player</text><text class="spec-node__member" x="290" y="563">act · interact</text></g>
+                    <g class="spec-node"><rect x="610" y="475" width="250" height="110"></rect><text class="spec-node__type" x="735" y="504">«controller»</text><text class="spec-node__name" x="735" y="534">BitmapGameplayController</text><text class="spec-node__member" x="630" y="563">input · physics · graphs</text></g>
+                    <g class="spec-node"><rect x="900" y="620" width="250" height="75"></rect><text class="spec-node__type" x="1025" y="645">«browser ABI»</text><text class="spec-node__name" x="1025" y="675">WASM exports</text></g>
+                  </svg>
+                </div>
+              </figure>
+
+              <div class="hierarchy-split">
+                <article>
+                  <span>Owned gameplay modules</span>
+                  <pre><code>Player ◆── Entity&lt;GameplayState&gt;
+Player ◆── CommandRegistry
+
+BitmapGameplayController ◆── Player
+BitmapGameplayController ◆── DemoInteractable
+BitmapGameplayController ◆── ReactionRegistry
+BitmapGameplayController ─── SessionRole</code></pre>
+                  <p>The filled diamond remains on the owner side of each composition.</p>
+                </article>
+                <article>
+                  <span>Browser rendering hierarchy</span>
+                  <pre><code>CharacterAdapter
+└── WebBitmapAdapter
+
+BaseCharacter
+└── BitmapPoseCharacter
+    └── StarlightCatPose</code></pre>
+                  <p>Solid inheritance: specialized renderers extend the base lifecycle.</p>
+                </article>
+                <article>
+                  <span>Object runtime bridge</span>
+                  <pre><code>ObjectPack
+  └─ configures → InteractableObjectRuntime
+       └─ invokes → WASM object registry
+            └─ owns → InteractableObject</code></pre>
+                  <p>These are dependencies and ownership relations—not class inheritance.</p>
+                </article>
+              </div>
+            </section>
+
+            <section id="behavior-contract" class="spec-section">
+              <div class="spec-section__heading">
+                <span>03B</span>
+                <div>
+                  <p class="eyebrow">Behavior profile</p>
+                  <h2>Positions are nodes; animations are transitions.</h2>
+                </div>
+              </div>
+              <p class="spec-lede">
+                A <code>BehaviorProfile</code> is a separately versioned and BLAKE3-rooted
+                contract that depends on an exact CharacterPack root. A
+                <code>CharacterPosition</code> is a stable place where the character can
+                remain. An <code>AnimationTransition</code> is an edge whose source,
+                destination, and terminal position are explicit. Rising, falling, and
+                landing clips are segments of one composite jump edge—not positions.
+              </p>
+              <figure class="spec-uml">
+                <figcaption>
+                  <strong>Position-terminal behavior composition</strong>
+                  <p>Diamonds sit on owners; arrowheads point to referenced contracts.</p>
+                </figcaption>
+                <div class="spec-uml__scroll" tabindex="0" aria-label="Scrollable behavior profile UML diagram">
+                  <svg viewBox="0 0 1200 430" role="img" aria-labelledby="behavior-uml-title behavior-uml-desc">
+                    <title id="behavior-uml-title">Behavior profile composition diagram</title>
+                    <desc id="behavior-uml-desc">
+                      BehaviorProfile composes CharacterPosition and AnimationTransition records.
+                      Every AnimationTransition references a source position and a terminal
+                      destination position. BitmapGameplayController composes BehaviorRegistry,
+                      which is the bounded Rust compilation of the verified profile.
+                    </desc>
+                    <defs>
+                      <marker id="behavior-arrow" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M 1 1 L 11 6 L 1 11"></path></marker>
+                      <marker id="behavior-diamond" markerWidth="18" markerHeight="12" refX="2" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M 1 6 L 7 1 L 13 6 L 7 11 Z"></path></marker>
+                    </defs>
+                    <path class="spec-edge spec-edge--compose" d="M 300 125 L 405 125" marker-start="url(#behavior-diamond)"></path>
+                    <path class="spec-edge spec-edge--compose" d="M 300 205 L 405 285" marker-start="url(#behavior-diamond)"></path>
+                    <path class="spec-edge spec-edge--dependency" d="M 660 260 C 650 205 645 190 645 170" marker-end="url(#behavior-arrow)"></path>
+                    <path class="spec-edge spec-edge--dependency" d="M 720 260 C 770 205 760 190 725 170" marker-end="url(#behavior-arrow)"></path>
+                    <path class="spec-edge spec-edge--dependency" d="M 850 285 L 930 285" marker-end="url(#behavior-arrow)"></path>
+                    <path class="spec-edge spec-edge--compose" d="M 1050 235 L 1050 160" marker-start="url(#behavior-diamond)"></path>
+                    <text class="spec-edge-label" x="342" y="112">1..* positions</text>
+                    <text class="spec-edge-label" x="334" y="258">1..* transitions</text>
+                    <text class="spec-edge-label" x="665" y="214">from / terminal</text>
+                    <text class="spec-edge-label" x="875" y="270">compiles</text>
+                    <text class="spec-edge-label" x="1070" y="205">owns</text>
+                    <g class="spec-node spec-node--active"><rect x="45" y="75" width="255" height="160"></rect><text class="spec-node__type" x="172" y="104">«content-addressed contract»</text><text class="spec-node__name" x="172" y="134">BehaviorProfile</text><text class="spec-node__member" x="65" y="166">dependencies · initialPosition</text><text class="spec-node__member" x="65" y="192">positions · transitions · reactions</text><text class="spec-node__member" x="65" y="218">BLAKE3 contentRoot</text></g>
+                    <g class="spec-node"><rect x="405" y="55" width="320" height="115"></rect><text class="spec-node__type" x="565" y="84">«stable node»</text><text class="spec-node__name" x="565" y="114">CharacterPosition</text><text class="spec-node__member" x="425" y="144">hold · angle variants · geometry</text></g>
+                    <g class="spec-node"><rect x="405" y="260" width="445" height="125"></rect><text class="spec-node__type" x="627" y="289">«directed edge»</text><text class="spec-node__name" x="627" y="319">AnimationTransition</text><text class="spec-node__member" x="425" y="349">fromPosition · segments · terminal.positionId</text><text class="spec-node__member" x="425" y="373">completion · guard · interrupt policy</text></g>
+                    <g class="spec-node"><rect x="930" y="235" width="240" height="100"></rect><text class="spec-node__type" x="1050" y="264">«Rust registry»</text><text class="spec-node__name" x="1050" y="294">BehaviorRegistry</text><text class="spec-node__member" x="950" y="319">bounded compiled edges</text></g>
+                    <g class="spec-node spec-node--active"><rect x="900" y="45" width="300" height="115"></rect><text class="spec-node__type" x="1050" y="74">«execution owner»</text><text class="spec-node__name" x="1050" y="104">BitmapGameplayController</text><text class="spec-node__member" x="920" y="134">positionState · activeTransition</text></g>
+                  </svg>
+                </div>
+              </figure>
+              <div class="hierarchy-split">
+                <article>
+                  <span>Stable positions</span>
+                  <pre><code>Standing
+  hold: idle-breathing
+  variants: 000° … 330°
+
+Seated
+  hold: seated-000
+  variants: 000° … 330°</code></pre>
+                </article>
+                <article>
+                  <span>Composite transition</span>
+                  <pre><code>Standing
+  jump-right
+    rising: jump-right
+    falling: fall-right
+    landing: land-right
+    terminal: Standing</code></pre>
+                </article>
+                <article>
+                  <span>Execution rule</span>
+                  <pre><code>transition.from == currentPosition
+clip completion drives progression
+transition.terminal == transition.to
+commit destination atomically
+resume destination hold</code></pre>
+                </article>
+              </div>
+              <div class="spec-callout">
+                <strong>Independent identity and runtime authority.</strong>
+                <p>
+                  Editing behavior changes the BehaviorProfile root, not the immutable
+                  CharacterPack root. The browser validates and compiles the profile through
+                  the ABI; Rust owns the active transition and commits its declared terminal
+                  position. The browser remains a renderer and editor, not the state authority.
+                </p>
+              </div>
+              <div class="spec-callout">
+                <strong>The machine is authored by its user.</strong>
+                <p>
+                  The pack exposes verified position and animation-transition templates; it
+                  does not force all of them into the active graph. A user can start a new
+                  machine, add templates from the palette, connect source and terminal nodes,
+                  remove graph members, and choose the initial position. Optional
+                  <code>enabled</code> flags are backward-compatible: omitted means enabled.
+                  Node coordinates are unsaved workspace metadata, while authored topology is
+                  part of the profile root. Apply clears and recompiles the Rust/WASM
+                  <code>BehaviorRegistry</code>, so removed edges are not callable at runtime.
+                </p>
+              </div>
+            </section>
+
+            <section id="interaction-contract" class="spec-section">
+              <div class="spec-section__heading">
+                <span>04</span>
+                <div>
+                  <p class="eyebrow">Interaction contract</p>
+                  <h2>Pack-defined, namespaced, and inspectable.</h2>
+                </div>
+              </div>
+              <p class="spec-lede">
+                An ObjectPack defines local interaction ids. The host qualifies each id
+                as <code>&lt;pack-id&gt;/&lt;local-id&gt;</code>, discloses the declared contract,
+                evaluates actor requirements, and dispatches an opaque numeric handle to WASM.
+              </p>
+              <div class="code-spec">
+                <pre><code>{
+  "id": "offer",
+  "version": "1.0.0",
+  "tier": 2,
+  "disclosure": "public",
+  "input": {
+    "type": "object",
+    "properties": { "targetId": { "type": "string" } },
+    "required": ["targetId"]
+  },
+  "access": {
+    "all": [
+      { "claim": "player.level", "operator": ">=", "value": 2 }
+    ]
+  },
+  "effects": [
+    { "type": "emit", "event": "biscuit.offer.requested" }
+  ]
+}</code></pre>
+                <dl>
+                  <div><dt>Qualified id</dt><dd><code>character-kit.biscuit/offer</code></dd></div>
+                  <div><dt>Disclosure</dt><dd>Public now; discovery-gated contracts may remain hidden.</dd></div>
+                  <div><dt>Tier</dt><dd>Semantic progression metadata defined by the object creator.</dd></div>
+                  <div><dt>Access</dt><dd>Level and permission requirements are conjunctive.</dd></div>
+                  <div><dt>Effects</dt><dd>Declarative state/event requests; the consuming scene owns consequences.</dd></div>
+                </dl>
+              </div>
+            </section>
+
+            <section id="call-lifecycle" class="spec-section">
+              <div class="spec-section__heading">
+                <span>05</span>
+                <div>
+                  <p class="eyebrow">Call lifecycle</p>
+                  <h2>From disclosure to accepted effect.</h2>
+                </div>
+              </div>
+              <ol class="lifecycle">
+                <li><span>01</span><div><strong>Verify pack</strong><p>Validate shape, file lengths, file hashes, content root, descriptor, and declared proof envelope.</p></div></li>
+                <li><span>02</span><div><strong>Register calls</strong><p>Assign runtime handles and configure tier plus minimum level in the bounded WASM registry.</p></div></li>
+                <li><span>03</span><div><strong>Describe for actor</strong><p>Filter disclosure policy and evaluate level and permission claims without calling the action.</p></div></li>
+                <li><span>04</span><div><strong>Validate input</strong><p>Check required fields and declared enum constraints before dispatch.</p></div></li>
+                <li><span>05</span><div><strong>Invoke through WASM</strong><p>Rust confirms the handle exists and enforces the registered level gate.</p></div></li>
+                <li><span>06</span><div><strong>Apply declarative result</strong><p>The host records state changes and emits requested events; the game decides world consequences.</p></div></li>
+              </ol>
+              <div class="spec-callout spec-callout--warning">
+                <strong>Current trust boundary</strong>
+                <p>
+                  Browser permission strings are host-evaluated. A network session that needs
+                  adversarial permission enforcement MUST bind actor claims to an authenticated
+                  server or wallet session and re-evaluate them at the authoritative boundary.
+                </p>
+              </div>
+            </section>
+
+            <section id="trust" class="spec-section">
+              <div class="spec-section__heading">
+                <span>06</span>
+                <div>
+                  <p class="eyebrow">Verification claims</p>
+                  <h2>Every badge has a bounded meaning.</h2>
+                </div>
+              </div>
+              <table class="spec-table spec-table--claims" tabindex="0" aria-label="Verification claim boundaries">
+                <caption>Verification badges and the exact claims they establish</caption>
+                <thead><tr><th scope="col">Claim</th><th scope="col">Guaranteed</th><th scope="col">Not guaranteed</th></tr></thead>
+                <tbody>
+                  <tr><td>Files match manifest · BLAKE3</td><td>Loaded bytes match the file table in this manifest.</td><td>That the manifest root came from a trusted creator, wallet, registry, or chain.</td></tr>
+                  <tr><td>Descriptor verified</td><td>Runtime-facing metadata matches the committed descriptor.</td><td>That declared effects occurred in an external game.</td></tr>
+                  <tr><td>Collection verified</td><td>Member ids, versions, types, roots, and paths match its root.</td><td>That every member is installed or entitled.</td></tr>
+                  <tr><td>DREGG unanchored</td><td>The semantic statement envelope is internally bound.</td><td>A receipt exists or has been verified.</td></tr>
+                  <tr><td>Creator unsigned</td><td>No creator-authenticity claim is presented.</td><td>The creator identity.</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section id="compatibility" class="spec-section">
+              <div class="spec-section__heading">
+                <span>07</span>
+                <div>
+                  <p class="eyebrow">Compatibility</p>
+                  <h2>Additive evolution only.</h2>
+                </div>
+              </div>
+              <ul class="spec-rules">
+                <li>Legacy manifests that omit <code>packType</code> decode as <code>character</code>.</li>
+                <li>Object packs MUST explicitly declare <code>packType: object</code>, <code>kind: 2d-object</code>, and <code>renderMode: object-sprite</code>.</li>
+                <li>Unknown optional fields MAY be ignored; existing required fields are not renamed in place.</li>
+                <li>A collection member is accepted only when id, version, type, and content root exactly match its committed row.</li>
+                <li>Old immutable roots remain valid and loadable; new runtime features do not rewrite archived pack bytes.</li>
+                <li>Runtime ABI support is explicitly negotiated through the versioned contract string.</li>
+              </ul>
+            </section>
+
+            <section id="sources" class="spec-section">
+              <div class="spec-section__heading">
+                <span>08</span>
+                <div>
+                  <p class="eyebrow">Normative sources</p>
+                  <h2>Inspect the actual contracts.</h2>
+                </div>
+              </div>
+              <div class="source-links">
+                <a href="./schema/character-pack.schema.json"><strong>Portable pack schema</strong><span>CharacterPack and ObjectPack JSON shape</span></a>
+                <a href="./schema/pack-collection.schema.json"><strong>Collection schema</strong><span>Exact-root aggregation contract</span></a>
+                <a href="./schema/behavior-profile.schema.json"><strong>Behavior profile schema</strong><span>Positions, terminal transitions, reactions, and independent root</span></a>
+                <a href="./profiles/starlight-cat/default.behavior.json"><strong>Default cat behavior</strong><span>Standing/seated positions and compiled transition graph</span></a>
+                <a href="./runtime/player-wasm/src/behavior.rs"><strong>Rust behavior registry</strong><span>Bounded position and animation-transition compilation</span></a>
+                <a href="./runtime/player-wasm/src/contract.rs"><strong>Rust traits</strong><span>IState, IInteractable, request/result types</span></a>
+                <a href="./runtime/player-wasm/src/object.rs"><strong>Rust object runtime</strong><span>Bounded dynamic interaction registry</span></a>
+                <a href="./src/object-runtime.js"><strong>Browser object boundary</strong><span>Disclosure, access, input, and effects</span></a>
+                <a href="./packs/catalog.json"><strong>Bundled catalog</strong><span>Current character and object packs</span></a>
+                <a href="./packs/starlight-cat/collection.json"><strong>Cat collection</strong><span>Optional exact-root member table</span></a>
+                <a href="./docs/object-pack-plan.md"><strong>Implementation plan</strong><span>Compatibility decisions and completed sequence</span></a>
+              </div>
+            </section>
+          </article>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

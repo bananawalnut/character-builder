@@ -1,0 +1,199 @@
+{
+  "$schema": "../../../schema/character-pack.schema.json",
+  "schemaVersion": "1.0",
+  "packType": "object",
+  "id": "character-kit.cushion",
+  "version": "0.1.0",
+  "name": "Cushion",
+  "kind": "2d-object",
+  "runtime": {
+    "stage": "runtime-art",
+    "renderMode": "object-sprite",
+    "pixelsPerUnit": 256,
+    "origin": "bottom-center",
+    "interfaceClass": "InteractableObject",
+    "adapter": {
+      "id": "web-object",
+      "version": "0.1.0"
+    }
+  },
+  "entrypoints": {
+    "preview": "assets/cushion.png"
+  },
+  "presentation": {
+    "palette": [
+      "#304c94",
+      "#f0efe6"
+    ]
+  },
+  "object": {
+    "class": "InteractableObject",
+    "interactionSchema": "object-interactions@0.1.0",
+    "initialState": {
+      "occupantRequested": false
+    },
+    "visuals": [
+      {
+        "id": "ornate-square",
+        "label": "Ornate square cushion",
+        "asset": "assets/cushion.png",
+        "dimensions": {
+          "width": 1254,
+          "height": 1254
+        },
+        "default": true
+      }
+    ]
+  },
+  "interactions": [
+    {
+      "id": "inspect",
+      "version": "1.0.0",
+      "label": "Inspect cushion",
+      "description": "Examine the cushion and its ornament.",
+      "tier": 0,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": []
+      },
+      "effects": [
+        {
+          "type": "emit",
+          "event": "cushion.inspected"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "version": "1.0.0",
+      "label": "Rest on cushion",
+      "description": "Request a rest interaction; the consuming scene decides the resulting pose.",
+      "tier": 1,
+      "disclosure": "public",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "output": {
+        "type": "object",
+        "properties": {}
+      },
+      "access": {
+        "all": [
+          {
+            "claim": "player.level",
+            "operator": ">=",
+            "value": 1
+          }
+        ]
+      },
+      "effects": [
+        {
+          "type": "set_state",
+          "path": "occupantRequested",
+          "value": true
+        },
+        {
+          "type": "emit",
+          "event": "cushion.rest.requested"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/cushion.png",
+      "mediaType": "image/png",
+      "role": "preview",
+      "bytes": 815333,
+      "sha256": "48d6acf9ebcc9ce64ef41a8522a223e970d91fde170983d35651af18f5e31400",
+      "digests": {
+        "blake3-256": "3364f3d4428567942b06984050970685f646e534de14594a4e739af69d1ea5c3",
+        "sha2-256": "48d6acf9ebcc9ce64ef41a8522a223e970d91fde170983d35651af18f5e31400"
+      }
+    }
+  ],
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "character-pack-file-table-v2",
+    "contentRoot": "7dfb8e9c6d84e7eac3672757035c74f7c4cdcffc0bea7bbb29dac9f1b97d4263",
+    "legacy": {
+      "algorithm": "sha256",
+      "canonicalization": "character-pack-file-table-v1",
+      "contentRoot": "e3107aa228679b0fcf7fa18e7bb8259e22e26d0c1cfc65cb9b07866fa65fbf46"
+    }
+  },
+  "creator": {
+    "displayName": "Creator not configured"
+  },
+  "provenance": {
+    "source": "User-supplied object model reference",
+    "method": "Reference-preserving bitmap isolation with chroma-key alpha removal",
+    "reviewStatus": "pending"
+  },
+  "proofs": {
+    "version": "1.0",
+    "statement": {
+      "domain": "dregg.portable-pack.v1",
+      "relation": "portable_pack_commitment_v1",
+      "subject": "character-kit.cushion@0.1.0",
+      "descriptor": {
+        "algorithm": "blake3-256",
+        "value": "3f82d311005f6a783e9f80a73369fe4c10ce16f432794ff0e4252f86737f8ed8"
+      },
+      "commitment": {
+        "algorithm": "blake3-256",
+        "value": "7dfb8e9c6d84e7eac3672757035c74f7c4cdcffc0bea7bbb29dac9f1b97d4263"
+      },
+      "digest": "9b7424a5ce999ccf33038477d8434aa9c745a0d49cd869565dcbb9a53bffde99"
+    },
+    "dregg": {
+      "format": "dregg-semantic-receipt-v1",
+      "status": "unanchored",
+      "relation": "portable_pack_commitment_v1",
+      "statementDigest": "9b7424a5ce999ccf33038477d8434aa9c745a0d49cd869565dcbb9a53bffde99",
+      "requiredReceiptBindings": [
+        "old_root",
+        "program_root",
+        "vk8",
+        "proof",
+        "new_root",
+        "result",
+        "turn_index",
+        "epoch"
+      ],
+      "publicInputs": {
+        "subject": "character-kit.cushion@0.1.0",
+        "descriptor": {
+          "algorithm": "blake3-256",
+          "value": "3f82d311005f6a783e9f80a73369fe4c10ce16f432794ff0e4252f86737f8ed8"
+        },
+        "commitment": {
+          "algorithm": "blake3-256",
+          "value": "7dfb8e9c6d84e7eac3672757035c74f7c4cdcffc0bea7bbb29dac9f1b97d4263"
+        },
+        "statementDigest": "9b7424a5ce999ccf33038477d8434aa9c745a0d49cd869565dcbb9a53bffde99"
+      }
+    },
+    "authenticity": {
+      "status": "unsigned",
+      "acceptedSuites": [
+        "ML-DSA-65",
+        "SLH-DSA-SHAKE-128s"
+      ],
+      "legacySuites": [
+        "Ed25519"
+      ]
+    }
+  }
+}

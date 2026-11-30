@@ -1,0 +1,45 @@
+{
+  "$schema": "../schema/pack-catalog.schema.json",
+  "schema": "portable-pack-catalog@0.1.0",
+  "collections": [
+    {
+      "id": "character-kit.starlight-cat-room",
+      "name": "Starlight Cat & Objects",
+      "manifest": "starlight-cat/collection.json"
+    }
+  ],
+  "packs": [
+    {
+      "id": "character-kit.starlight-cat",
+      "name": "Starlight Cat",
+      "version": "1.1.0",
+      "packType": "character",
+      "manifest": "starlight-cat/manifest.json",
+      "collection": "character-kit.starlight-cat-room"
+    },
+    {
+      "id": "character-kit.cushion",
+      "name": "Cushion",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "objects/cushion/manifest.json",
+      "collection": "character-kit.starlight-cat-room"
+    },
+    {
+      "id": "character-kit.plate",
+      "name": "Plate",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "objects/plate/manifest.json",
+      "collection": "character-kit.starlight-cat-room"
+    },
+    {
+      "id": "character-kit.biscuit",
+      "name": "Biscuit",
+      "version": "0.1.0",
+      "packType": "object",
+      "manifest": "objects/biscuit/manifest.json",
+      "collection": "character-kit.starlight-cat-room"
+    }
+  ]
+}

@@ -1,0 +1,5263 @@
+{
+  "$schema": "../../schema/character-pack.schema.json",
+  "schemaVersion": "1.0",
+  "id": "character-kit.starlight-cat",
+  "version": "1.1.0",
+  "name": "Starlight Cat",
+  "kind": "2d-sprite",
+  "runtime": {
+    "stage": "animated",
+    "renderMode": "sprite",
+    "pixelsPerUnit": 256,
+    "origin": "bottom-center",
+    "interfaceClass": "StarlightCatPose",
+    "adapter": {
+      "id": "web-bitmap",
+      "version": "0.1.0"
+    }
+  },
+  "entrypoints": {
+    "preview": "assets/poses/model-turnaround/seated/seated-000.png"
+  },
+  "presentation": {
+    "palette": [
+      "#304c94",
+      "#f0efe6"
+    ],
+    "views": [
+      {
+        "id": "seated-000",
+        "label": "Seated · 0°",
+        "facingDegrees": 0,
+        "asset": "assets/poses/model-turnaround/seated/seated-000.png",
+        "region": {
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      }
+    ]
+  },
+  "production": {
+    "strategy": "bitmap-first",
+    "phase": "animation",
+    "sourcePolicy": "source-faithful-bitmap",
+    "turnaroundAssetDirectory": "assets/poses/model-turnaround",
+    "vectorization": {
+      "status": "ready",
+      "unlockWhen": "all-required-poses-approved"
+    },
+    "requiredViews": [
+      {
+        "id": "standing-000",
+        "label": "Standing · 0°",
+        "facingDegrees": 0,
+        "status": "approved",
+        "pose": "standing-000"
+      },
+      {
+        "id": "standing-030",
+        "label": "Standing · 30°",
+        "facingDegrees": 30,
+        "status": "approved",
+        "pose": "standing-030"
+      },
+      {
+        "id": "standing-060",
+        "label": "Standing · 60°",
+        "facingDegrees": 60,
+        "status": "approved",
+        "pose": "standing-060"
+      },
+      {
+        "id": "standing-090",
+        "label": "Standing · 90°",
+        "facingDegrees": 90,
+        "status": "approved",
+        "pose": "standing-090"
+      },
+      {
+        "id": "standing-120",
+        "label": "Standing · 120°",
+        "facingDegrees": 120,
+        "status": "approved",
+        "pose": "standing-120"
+      },
+      {
+        "id": "standing-150",
+        "label": "Standing · 150°",
+        "facingDegrees": 150,
+        "status": "approved",
+        "pose": "standing-150"
+      },
+      {
+        "id": "standing-180",
+        "label": "Standing · 180°",
+        "facingDegrees": 180,
+        "status": "approved",
+        "pose": "standing-180"
+      },
+      {
+        "id": "standing-210",
+        "label": "Standing · 210°",
+        "facingDegrees": 210,
+        "status": "approved",
+        "pose": "standing-210"
+      },
+      {
+        "id": "standing-240",
+        "label": "Standing · 240°",
+        "facingDegrees": 240,
+        "status": "approved",
+        "pose": "standing-240"
+      },
+      {
+        "id": "standing-270",
+        "label": "Standing · 270°",
+        "facingDegrees": 270,
+        "status": "approved",
+        "pose": "standing-270"
+      },
+      {
+        "id": "standing-300",
+        "label": "Standing · 300°",
+        "facingDegrees": 300,
+        "status": "approved",
+        "pose": "standing-300"
+      },
+      {
+        "id": "standing-330",
+        "label": "Standing · 330°",
+        "facingDegrees": 330,
+        "status": "approved",
+        "pose": "standing-330"
+      },
+      {
+        "id": "seated-000",
+        "label": "Seated · 0°",
+        "facingDegrees": 0,
+        "status": "approved",
+        "pose": "seated-000"
+      },
+      {
+        "id": "seated-030",
+        "label": "Seated · 30°",
+        "facingDegrees": 30,
+        "status": "approved",
+        "pose": "seated-030"
+      },
+      {
+        "id": "seated-060",
+        "label": "Seated · 60°",
+        "facingDegrees": 60,
+        "status": "approved",
+        "pose": "seated-060"
+      },
+      {
+        "id": "seated-090",
+        "label": "Seated · 90°",
+        "facingDegrees": 90,
+        "status": "approved",
+        "pose": "seated-090"
+      },
+      {
+        "id": "seated-120",
+        "label": "Seated · 120°",
+        "facingDegrees": 120,
+        "status": "approved",
+        "pose": "seated-120"
+      },
+      {
+        "id": "seated-150",
+        "label": "Seated · 150°",
+        "facingDegrees": 150,
+        "status": "approved",
+        "pose": "seated-150"
+      },
+      {
+        "id": "seated-180",
+        "label": "Seated · 180°",
+        "facingDegrees": 180,
+        "status": "approved",
+        "pose": "seated-180"
+      },
+      {
+        "id": "seated-210",
+        "label": "Seated · 210°",
+        "facingDegrees": 210,
+        "status": "approved",
+        "pose": "seated-210"
+      },
+      {
+        "id": "seated-240",
+        "label": "Seated · 240°",
+        "facingDegrees": 240,
+        "status": "approved",
+        "pose": "seated-240"
+      },
+      {
+        "id": "seated-270",
+        "label": "Seated · 270°",
+        "facingDegrees": 270,
+        "status": "approved",
+        "pose": "seated-270"
+      },
+      {
+        "id": "seated-300",
+        "label": "Seated · 300°",
+        "facingDegrees": 300,
+        "status": "approved",
+        "pose": "seated-300"
+      },
+      {
+        "id": "seated-330",
+        "label": "Seated · 330°",
+        "facingDegrees": 330,
+        "status": "approved",
+        "pose": "seated-330"
+      }
+    ],
+    "animationSets": [
+      {
+        "id": "idle-breathing",
+        "label": "Idle breathing",
+        "assetDirectory": "assets/poses/animations/idle-breathing",
+        "minPoses": 6,
+        "maxPoses": 12,
+        "targetPoses": 6,
+        "playback": "loop",
+        "poseIds": [
+          "idle-breathing-01",
+          "idle-breathing-02",
+          "idle-breathing-03",
+          "idle-breathing-04",
+          "idle-breathing-05",
+          "idle-breathing-06"
+        ]
+      },
+      {
+        "id": "blink-look-around",
+        "label": "Blink / look around",
+        "assetDirectory": "assets/poses/animations/blink-look-around",
+        "minPoses": 3,
+        "maxPoses": 6,
+        "targetPoses": 3,
+        "playback": "loop",
+        "poseIds": [
+          "blink-look-around-01",
+          "blink-look-around-02",
+          "blink-look-around-03"
+        ]
+      },
+      {
+        "id": "walk",
+        "label": "Walk left",
+        "assetDirectory": "assets/poses/animations/walk",
+        "minPoses": 8,
+        "maxPoses": 12,
+        "targetPoses": 8,
+        "playback": "loop",
+        "direction": {
+          "id": "left",
+          "facingDegrees": 270,
+          "travelVector": {
+            "x": -1,
+            "y": 0
+          }
+        },
+        "poseIds": [
+          "walk-01",
+          "walk-02",
+          "walk-03",
+          "walk-04",
+          "walk-05",
+          "walk-06",
+          "walk-07",
+          "walk-08"
+        ]
+      },
+      {
+        "id": "walk-forward",
+        "label": "Walk forward",
+        "assetDirectory": "assets/poses/animations/walk-forward",
+        "minPoses": 8,
+        "maxPoses": 12,
+        "targetPoses": 8,
+        "playback": "loop",
+        "direction": {
+          "id": "forward",
+          "facingDegrees": 0,
+          "travelVector": {
+            "x": 0,
+            "y": 1
+          }
+        },
+        "poseIds": [
+          "walk-forward-01",
+          "walk-forward-02",
+          "walk-forward-03",
+          "walk-forward-04",
+          "walk-forward-05",
+          "walk-forward-06",
+          "walk-forward-07",
+          "walk-forward-08"
+        ]
+      },
+      {
+        "id": "walk-right",
+        "label": "Walk right",
+        "assetDirectory": "assets/poses/animations/walk-right",
+        "minPoses": 8,
+        "maxPoses": 12,
+        "targetPoses": 8,
+        "playback": "loop",
+        "direction": {
+          "id": "right",
+          "facingDegrees": 90,
+          "travelVector": {
+            "x": 1,
+            "y": 0
+          }
+        },
+        "poseIds": [
+          "walk-right-01",
+          "walk-right-02",
+          "walk-right-03",
+          "walk-right-04",
+          "walk-right-05",
+          "walk-right-06",
+          "walk-right-07",
+          "walk-right-08"
+        ]
+      },
+      {
+        "id": "run",
+        "label": "Run",
+        "assetDirectory": "assets/poses/animations/run",
+        "minPoses": 6,
+        "maxPoses": 8,
+        "targetPoses": 6,
+        "playback": "loop",
+        "poseIds": [
+          "run-01",
+          "run-02",
+          "run-03",
+          "run-04",
+          "run-05",
+          "run-06"
+        ],
+        "direction": {
+          "id": "left",
+          "facingDegrees": 270,
+          "travelVector": {
+            "x": -1,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "run-right",
+        "label": "Run right",
+        "assetDirectory": "assets/poses/animations/run-right",
+        "minPoses": 6,
+        "maxPoses": 8,
+        "targetPoses": 6,
+        "playback": "loop",
+        "direction": {
+          "id": "right",
+          "facingDegrees": 90,
+          "travelVector": {
+            "x": 1,
+            "y": 0
+          }
+        },
+        "derivedFrom": {
+          "animationSetId": "run",
+          "transform": "lossless-horizontal-mirror"
+        },
+        "poseIds": [
+          "run-right-01",
+          "run-right-02",
+          "run-right-03",
+          "run-right-04",
+          "run-right-05",
+          "run-right-06"
+        ]
+      },
+      {
+        "id": "sit-down",
+        "label": "Sit down",
+        "assetDirectory": "assets/poses/animations/sit-down",
+        "minPoses": 6,
+        "maxPoses": 10,
+        "targetPoses": 6,
+        "playback": "once",
+        "poseIds": [
+          "sit-down-01",
+          "sit-down-02",
+          "sit-down-03",
+          "sit-down-04",
+          "sit-down-05",
+          "sit-down-06"
+        ]
+      },
+      {
+        "id": "stand-up",
+        "label": "Stand up",
+        "assetDirectory": "assets/poses/animations/stand-up",
+        "minPoses": 6,
+        "maxPoses": 10,
+        "targetPoses": 6,
+        "playback": "once",
+        "poseIds": [
+          "stand-up-01",
+          "stand-up-02",
+          "stand-up-03",
+          "stand-up-04",
+          "stand-up-05",
+          "stand-up-06"
+        ]
+      },
+      {
+        "id": "turn-around",
+        "label": "Turn around",
+        "assetDirectory": "assets/poses/animations/turn-around",
+        "minPoses": 5,
+        "maxPoses": 8,
+        "targetPoses": 5,
+        "playback": "once",
+        "poseIds": [
+          "turn-around-01",
+          "turn-around-02",
+          "turn-around-03",
+          "turn-around-04",
+          "turn-around-05"
+        ]
+      },
+      {
+        "id": "jump",
+        "label": "Jump",
+        "assetDirectory": "assets/poses/animations/jump",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "poseIds": [
+          "jump-01",
+          "jump-02",
+          "jump-03",
+          "jump-04"
+        ],
+        "direction": {
+          "id": "left",
+          "facingDegrees": 270,
+          "travelVector": {
+            "x": -1,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "jump-right",
+        "label": "Jump right",
+        "assetDirectory": "assets/poses/animations/jump-right",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "direction": {
+          "id": "right",
+          "facingDegrees": 90,
+          "travelVector": {
+            "x": 1,
+            "y": 0
+          }
+        },
+        "derivedFrom": {
+          "animationSetId": "jump",
+          "transform": "lossless-horizontal-mirror"
+        },
+        "poseIds": [
+          "jump-right-01",
+          "jump-right-02",
+          "jump-right-03",
+          "jump-right-04"
+        ]
+      },
+      {
+        "id": "fall",
+        "label": "Fall",
+        "assetDirectory": "assets/poses/animations/fall",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "poseIds": [
+          "fall-01",
+          "fall-02",
+          "fall-03",
+          "fall-04"
+        ],
+        "direction": {
+          "id": "left",
+          "facingDegrees": 270,
+          "travelVector": {
+            "x": -1,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "fall-right",
+        "label": "Fall right",
+        "assetDirectory": "assets/poses/animations/fall-right",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "direction": {
+          "id": "right",
+          "facingDegrees": 90,
+          "travelVector": {
+            "x": 1,
+            "y": 0
+          }
+        },
+        "derivedFrom": {
+          "animationSetId": "fall",
+          "transform": "lossless-horizontal-mirror"
+        },
+        "poseIds": [
+          "fall-right-01",
+          "fall-right-02",
+          "fall-right-03",
+          "fall-right-04"
+        ]
+      },
+      {
+        "id": "land",
+        "label": "Land",
+        "assetDirectory": "assets/poses/animations/land",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "poseIds": [
+          "land-01",
+          "land-02",
+          "land-03",
+          "land-04"
+        ],
+        "direction": {
+          "id": "left",
+          "facingDegrees": 270,
+          "travelVector": {
+            "x": -1,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "land-right",
+        "label": "Land right",
+        "assetDirectory": "assets/poses/animations/land-right",
+        "minPoses": 4,
+        "maxPoses": 8,
+        "targetPoses": 4,
+        "playback": "once",
+        "direction": {
+          "id": "right",
+          "facingDegrees": 90,
+          "travelVector": {
+            "x": 1,
+            "y": 0
+          }
+        },
+        "derivedFrom": {
+          "animationSetId": "land",
+          "transform": "lossless-horizontal-mirror"
+        },
+        "poseIds": [
+          "land-right-01",
+          "land-right-02",
+          "land-right-03",
+          "land-right-04"
+        ]
+      },
+      {
+        "id": "tail-swish",
+        "label": "Tail swish",
+        "assetDirectory": "assets/poses/animations/tail-swish",
+        "minPoses": 6,
+        "maxPoses": 10,
+        "targetPoses": 6,
+        "playback": "loop",
+        "poseIds": [
+          "tail-swish-01",
+          "tail-swish-02",
+          "tail-swish-03",
+          "tail-swish-04",
+          "tail-swish-05",
+          "tail-swish-06"
+        ]
+      },
+      {
+        "id": "grooming",
+        "label": "Grooming",
+        "assetDirectory": "assets/poses/animations/grooming",
+        "minPoses": 10,
+        "maxPoses": 16,
+        "targetPoses": 10,
+        "playback": "loop",
+        "poseIds": [
+          "grooming-01",
+          "grooming-02",
+          "grooming-03",
+          "grooming-04",
+          "grooming-05",
+          "grooming-06",
+          "grooming-07",
+          "grooming-08",
+          "grooming-09",
+          "grooming-10"
+        ]
+      },
+      {
+        "id": "happy",
+        "label": "Happy",
+        "assetDirectory": "assets/poses/animations/happy",
+        "minPoses": 3,
+        "maxPoses": 6,
+        "targetPoses": 3,
+        "playback": "once",
+        "poseIds": [
+          "happy-01",
+          "happy-02",
+          "happy-03"
+        ]
+      },
+      {
+        "id": "startled",
+        "label": "Startled",
+        "assetDirectory": "assets/poses/animations/startled",
+        "minPoses": 3,
+        "maxPoses": 6,
+        "targetPoses": 3,
+        "playback": "once",
+        "poseIds": [
+          "startled-01",
+          "startled-02",
+          "startled-03"
+        ]
+      },
+      {
+        "id": "annoyed",
+        "label": "Annoyed",
+        "assetDirectory": "assets/poses/animations/annoyed",
+        "minPoses": 3,
+        "maxPoses": 6,
+        "targetPoses": 3,
+        "playback": "once",
+        "poseIds": [
+          "annoyed-01",
+          "annoyed-02",
+          "annoyed-03"
+        ]
+      }
+    ],
+    "turnaroundSets": [
+      {
+        "id": "standing",
+        "label": "Standing",
+        "poseMode": "standing",
+        "startDegrees": 0,
+        "incrementDegrees": 30,
+        "viewIds": [
+          "standing-000",
+          "standing-030",
+          "standing-060",
+          "standing-090",
+          "standing-120",
+          "standing-150",
+          "standing-180",
+          "standing-210",
+          "standing-240",
+          "standing-270",
+          "standing-300",
+          "standing-330"
+        ],
+        "positiveDirection": "viewer-orbit-right"
+      },
+      {
+        "id": "seated",
+        "label": "Seated",
+        "poseMode": "seated",
+        "startDegrees": 0,
+        "incrementDegrees": 30,
+        "viewIds": [
+          "seated-000",
+          "seated-030",
+          "seated-060",
+          "seated-090",
+          "seated-120",
+          "seated-150",
+          "seated-180",
+          "seated-210",
+          "seated-240",
+          "seated-270",
+          "seated-300",
+          "seated-330"
+        ],
+        "positiveDirection": "viewer-orbit-right"
+      }
+    ]
+  },
+  "poses": [
+    {
+      "id": "annoyed-01",
+      "label": "Annoyed · neutral start",
+      "asset": "assets/poses/animations/annoyed/annoyed-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "annoyed-02",
+      "label": "Annoyed · peak annoyed",
+      "asset": "assets/poses/animations/annoyed/annoyed-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "annoyed-03",
+      "label": "Annoyed · annoyed settle",
+      "asset": "assets/poses/animations/annoyed/annoyed-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "blink-look-around-01",
+      "label": "Blink / look · Look left",
+      "asset": "assets/poses/animations/blink-look-around/blink-look-around-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "blink-look-around-02",
+      "label": "Blink / look · Full blink",
+      "asset": "assets/poses/animations/blink-look-around/blink-look-around-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "blink-look-around-03",
+      "label": "Blink / look · Look right",
+      "asset": "assets/poses/animations/blink-look-around/blink-look-around-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "fall-right-01",
+      "label": "Fall right · apex handoff",
+      "asset": "assets/poses/animations/fall-right/fall-right-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "fall-01",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "fall-right-02",
+      "label": "Fall right · early descent",
+      "asset": "assets/poses/animations/fall-right/fall-right-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "fall-02",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "fall-right-03",
+      "label": "Fall right · late descent",
+      "asset": "assets/poses/animations/fall-right/fall-right-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "fall-03",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "fall-right-04",
+      "label": "Fall right · pre-contact",
+      "asset": "assets/poses/animations/fall-right/fall-right-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "fall-04",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "fall-01",
+      "label": "Fall · apex handoff",
+      "asset": "assets/poses/animations/fall/fall-01.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "fall-02",
+      "label": "Fall · early descent",
+      "asset": "assets/poses/animations/fall/fall-02.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "fall-03",
+      "label": "Fall · late descent",
+      "asset": "assets/poses/animations/fall/fall-03.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "fall-04",
+      "label": "Fall · pre-contact",
+      "asset": "assets/poses/animations/fall/fall-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-01",
+      "label": "Grooming · neutral start",
+      "asset": "assets/poses/animations/grooming/grooming-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-02",
+      "label": "Grooming · paw lift",
+      "asset": "assets/poses/animations/grooming/grooming-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-03",
+      "label": "Grooming · paw lick",
+      "asset": "assets/poses/animations/grooming/grooming-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-04",
+      "label": "Grooming · cheek contact",
+      "asset": "assets/poses/animations/grooming/grooming-04.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-05",
+      "label": "Grooming · upward face sweep",
+      "asset": "assets/poses/animations/grooming/grooming-05.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-06",
+      "label": "Grooming · across-face apex",
+      "asset": "assets/poses/animations/grooming/grooming-06.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-07",
+      "label": "Grooming · downward face sweep",
+      "asset": "assets/poses/animations/grooming/grooming-07.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-08",
+      "label": "Grooming · cheek return",
+      "asset": "assets/poses/animations/grooming/grooming-08.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-09",
+      "label": "Grooming · paw lower",
+      "asset": "assets/poses/animations/grooming/grooming-09.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "grooming-10",
+      "label": "Grooming · neutral finish",
+      "asset": "assets/poses/animations/grooming/grooming-10.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "happy-01",
+      "label": "Happy · neutral start",
+      "asset": "assets/poses/animations/happy/happy-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "happy-02",
+      "label": "Happy · peak happy",
+      "asset": "assets/poses/animations/happy/happy-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "happy-03",
+      "label": "Happy · happy settle",
+      "asset": "assets/poses/animations/happy/happy-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-01",
+      "label": "Idle breathing · Neutral start",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-02",
+      "label": "Idle breathing · Early inhale",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-03",
+      "label": "Idle breathing · Inhale apex",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-04",
+      "label": "Idle breathing · Early exhale",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-04.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-05",
+      "label": "Idle breathing · Exhale low",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-05.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "idle-breathing-06",
+      "label": "Idle breathing · Recovery",
+      "asset": "assets/poses/animations/idle-breathing/idle-breathing-06.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "jump-right-01",
+      "label": "Jump right · launch crouch",
+      "asset": "assets/poses/animations/jump-right/jump-right-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "jump-01",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "jump-right-02",
+      "label": "Jump right · takeoff",
+      "asset": "assets/poses/animations/jump-right/jump-right-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "jump-02",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "jump-right-03",
+      "label": "Jump right · rising flight",
+      "asset": "assets/poses/animations/jump-right/jump-right-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "jump-03",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "jump-right-04",
+      "label": "Jump right · jump apex",
+      "asset": "assets/poses/animations/jump-right/jump-right-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "jump-04",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "jump-01",
+      "label": "Jump · launch crouch",
+      "asset": "assets/poses/animations/jump/jump-01.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "jump-02",
+      "label": "Jump · takeoff",
+      "asset": "assets/poses/animations/jump/jump-02.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "jump-03",
+      "label": "Jump · rising flight",
+      "asset": "assets/poses/animations/jump/jump-03.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "jump-04",
+      "label": "Jump · jump apex",
+      "asset": "assets/poses/animations/jump/jump-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "land-right-01",
+      "label": "Land right · pre-contact handoff",
+      "asset": "assets/poses/animations/land-right/land-right-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "land-01",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "land-right-02",
+      "label": "Land right · impact compression",
+      "asset": "assets/poses/animations/land-right/land-right-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "land-02",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "land-right-03",
+      "label": "Land right · rebound recovery",
+      "asset": "assets/poses/animations/land-right/land-right-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "land-03",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "land-right-04",
+      "label": "Land right · standing recovery",
+      "asset": "assets/poses/animations/land-right/land-right-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "land-04",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "land-01",
+      "label": "Land · pre-contact handoff",
+      "asset": "assets/poses/animations/land/land-01.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "land-02",
+      "label": "Land · impact compression",
+      "asset": "assets/poses/animations/land/land-02.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "land-03",
+      "label": "Land · rebound recovery",
+      "asset": "assets/poses/animations/land/land-03.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "land-04",
+      "label": "Land · standing recovery",
+      "asset": "assets/poses/animations/land/land-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-right-01",
+      "label": "Run right · first extended contact",
+      "asset": "assets/poses/animations/run-right/run-right-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-01",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-right-02",
+      "label": "Run right · first gathered suspension",
+      "asset": "assets/poses/animations/run-right/run-right-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-02",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-right-03",
+      "label": "Run right · first landing compression",
+      "asset": "assets/poses/animations/run-right/run-right-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-03",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-right-04",
+      "label": "Run right · opposite extension",
+      "asset": "assets/poses/animations/run-right/run-right-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-04",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-right-05",
+      "label": "Run right · opposite gathered suspension",
+      "asset": "assets/poses/animations/run-right/run-right-05.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-05",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-right-06",
+      "label": "Run right · opposite landing and drive",
+      "asset": "assets/poses/animations/run-right/run-right-06.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent",
+      "derivedFrom": {
+        "poseId": "run-06",
+        "transform": "lossless-horizontal-mirror"
+      }
+    },
+    {
+      "id": "run-01",
+      "label": "Run · first extended contact",
+      "asset": "assets/poses/animations/run/run-01.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-02",
+      "label": "Run · first gathered suspension",
+      "asset": "assets/poses/animations/run/run-02.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-03",
+      "label": "Run · first landing compression",
+      "asset": "assets/poses/animations/run/run-03.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-04",
+      "label": "Run · opposite extension",
+      "asset": "assets/poses/animations/run/run-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-05",
+      "label": "Run · opposite gathered suspension",
+      "asset": "assets/poses/animations/run/run-05.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "run-06",
+      "label": "Run · opposite landing and drive",
+      "asset": "assets/poses/animations/run/run-06.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-01",
+      "label": "Sit down · standing start",
+      "asset": "assets/poses/animations/sit-down/sit-down-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-02",
+      "label": "Sit down · early descent",
+      "asset": "assets/poses/animations/sit-down/sit-down-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-03",
+      "label": "Sit down · halfway descent",
+      "asset": "assets/poses/animations/sit-down/sit-down-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-04",
+      "label": "Sit down · deep squat",
+      "asset": "assets/poses/animations/sit-down/sit-down-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-05",
+      "label": "Sit down · near seated",
+      "asset": "assets/poses/animations/sit-down/sit-down-05.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "sit-down-06",
+      "label": "Sit down · seated finish",
+      "asset": "assets/poses/animations/sit-down/sit-down-06.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-01",
+      "label": "Stand up · seated start",
+      "asset": "assets/poses/animations/stand-up/stand-up-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-02",
+      "label": "Stand up · early rise",
+      "asset": "assets/poses/animations/stand-up/stand-up-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-03",
+      "label": "Stand up · deep rise",
+      "asset": "assets/poses/animations/stand-up/stand-up-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-04",
+      "label": "Stand up · halfway rise",
+      "asset": "assets/poses/animations/stand-up/stand-up-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-05",
+      "label": "Stand up · near standing",
+      "asset": "assets/poses/animations/stand-up/stand-up-05.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "stand-up-06",
+      "label": "Stand up · standing finish",
+      "asset": "assets/poses/animations/stand-up/stand-up-06.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "startled-01",
+      "label": "Startled · neutral start",
+      "asset": "assets/poses/animations/startled/startled-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "startled-02",
+      "label": "Startled · peak startled",
+      "asset": "assets/poses/animations/startled/startled-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "startled-03",
+      "label": "Startled · startled settle",
+      "asset": "assets/poses/animations/startled/startled-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-01",
+      "label": "Tail swish · far viewer-left",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-02",
+      "label": "Tail swish · center pass",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-03",
+      "label": "Tail swish · far viewer-right",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-04",
+      "label": "Tail swish · return center",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-04.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-05",
+      "label": "Tail swish · far viewer-left return",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-05.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "tail-swish-06",
+      "label": "Tail swish · loop bridge",
+      "asset": "assets/poses/animations/tail-swish/tail-swish-06.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "turn-around-01",
+      "label": "Turn around · front start",
+      "asset": "assets/poses/animations/turn-around/turn-around-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "turn-around-02",
+      "label": "Turn around · left profile",
+      "asset": "assets/poses/animations/turn-around/turn-around-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "turn-around-03",
+      "label": "Turn around · rear",
+      "asset": "assets/poses/animations/turn-around/turn-around-03.png",
+      "facingDegrees": 180,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "turn-around-04",
+      "label": "Turn around · right profile",
+      "asset": "assets/poses/animations/turn-around/turn-around-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "turn-around-05",
+      "label": "Turn around · front finish",
+      "asset": "assets/poses/animations/turn-around/turn-around-05.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-01",
+      "label": "Walk forward · First contact",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-01.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-02",
+      "label": "Walk forward · First down",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-02.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-03",
+      "label": "Walk forward · First passing",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-03.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-04",
+      "label": "Walk forward · First high",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-04.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-05",
+      "label": "Walk forward · Opposite contact",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-05.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-06",
+      "label": "Walk forward · Opposite down",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-06.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-07",
+      "label": "Walk forward · Opposite passing",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-07.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-forward-08",
+      "label": "Walk forward · Opposite high",
+      "asset": "assets/poses/animations/walk-forward/walk-forward-08.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-01",
+      "label": "Walk right · First contact",
+      "asset": "assets/poses/animations/walk-right/walk-right-01.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-02",
+      "label": "Walk right · First down",
+      "asset": "assets/poses/animations/walk-right/walk-right-02.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-03",
+      "label": "Walk right · First passing",
+      "asset": "assets/poses/animations/walk-right/walk-right-03.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-04",
+      "label": "Walk right · First high",
+      "asset": "assets/poses/animations/walk-right/walk-right-04.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-05",
+      "label": "Walk right · Opposite contact",
+      "asset": "assets/poses/animations/walk-right/walk-right-05.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-06",
+      "label": "Walk right · Opposite down",
+      "asset": "assets/poses/animations/walk-right/walk-right-06.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-07",
+      "label": "Walk right · Opposite passing",
+      "asset": "assets/poses/animations/walk-right/walk-right-07.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-right-08",
+      "label": "Walk right · Opposite high",
+      "asset": "assets/poses/animations/walk-right/walk-right-08.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-01",
+      "label": "Walk left · First contact",
+      "asset": "assets/poses/animations/walk/walk-01.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-02",
+      "label": "Walk left · First down",
+      "asset": "assets/poses/animations/walk/walk-02.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-03",
+      "label": "Walk left · First passing",
+      "asset": "assets/poses/animations/walk/walk-03.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-04",
+      "label": "Walk left · First high",
+      "asset": "assets/poses/animations/walk/walk-04.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-05",
+      "label": "Walk left · Opposite contact",
+      "asset": "assets/poses/animations/walk/walk-05.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-06",
+      "label": "Walk left · Opposite down",
+      "asset": "assets/poses/animations/walk/walk-06.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-07",
+      "label": "Walk left · Opposite passing",
+      "asset": "assets/poses/animations/walk/walk-07.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "walk-08",
+      "label": "Walk left · Opposite high",
+      "asset": "assets/poses/animations/walk/walk-08.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "pose-01-front",
+      "label": "Pose 01 · Front seated",
+      "asset": "assets/poses/model-turnaround/front-seated.png",
+      "source": "source/pose-01-original.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 814,
+        "height": 600
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "front-standing",
+      "label": "Front standing",
+      "asset": "assets/poses/model-turnaround/front-standing.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "profile-left",
+      "label": "Profile left",
+      "asset": "assets/poses/model-turnaround/profile-left.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "profile-right",
+      "label": "Profile right",
+      "asset": "assets/poses/model-turnaround/profile-right.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "rear-standing",
+      "label": "Rear standing",
+      "asset": "assets/poses/model-turnaround/rear-standing.png",
+      "facingDegrees": 180,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-000",
+      "label": "Seated · 0°",
+      "asset": "assets/poses/model-turnaround/seated/seated-000.png",
+      "source": "assets/poses/model-turnaround/seated/seated-030.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-030",
+      "label": "Seated · 30°",
+      "asset": "assets/poses/model-turnaround/seated/seated-030.png",
+      "facingDegrees": 30,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-060",
+      "label": "Seated · 60°",
+      "asset": "assets/poses/model-turnaround/seated/seated-060.png",
+      "facingDegrees": 60,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-090",
+      "label": "Seated · 90°",
+      "asset": "assets/poses/model-turnaround/seated/seated-090.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-120",
+      "label": "Seated · 120°",
+      "asset": "assets/poses/model-turnaround/seated/seated-120.png",
+      "facingDegrees": 120,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-150",
+      "label": "Seated · 150°",
+      "asset": "assets/poses/model-turnaround/seated/seated-150.png",
+      "facingDegrees": 150,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-180",
+      "label": "Seated · 180°",
+      "asset": "assets/poses/model-turnaround/seated/seated-180.png",
+      "facingDegrees": 180,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-210",
+      "label": "Seated · 210°",
+      "asset": "assets/poses/model-turnaround/seated/seated-210.png",
+      "facingDegrees": 210,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-240",
+      "label": "Seated · 240°",
+      "asset": "assets/poses/model-turnaround/seated/seated-240.png",
+      "facingDegrees": 240,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-270",
+      "label": "Seated · 270°",
+      "asset": "assets/poses/model-turnaround/seated/seated-270.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-300",
+      "label": "Seated · 300°",
+      "asset": "assets/poses/model-turnaround/seated/seated-300.png",
+      "facingDegrees": 300,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "seated-330",
+      "label": "Seated · 330°",
+      "asset": "assets/poses/model-turnaround/seated/seated-330.png",
+      "facingDegrees": 330,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-000",
+      "label": "Standing · 0°",
+      "asset": "assets/poses/model-turnaround/standing/standing-000.png",
+      "facingDegrees": 0,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-030",
+      "label": "Standing · 30°",
+      "asset": "assets/poses/model-turnaround/standing/standing-030.png",
+      "facingDegrees": 30,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-060",
+      "label": "Standing · 60°",
+      "asset": "assets/poses/model-turnaround/standing/standing-060.png",
+      "facingDegrees": 60,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-090",
+      "label": "Standing · 90°",
+      "asset": "assets/poses/model-turnaround/standing/standing-090.png",
+      "facingDegrees": 90,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-120",
+      "label": "Standing · 120°",
+      "asset": "assets/poses/model-turnaround/standing/standing-120.png",
+      "facingDegrees": 120,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-150",
+      "label": "Standing · 150°",
+      "asset": "assets/poses/model-turnaround/standing/standing-150.png",
+      "facingDegrees": 150,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-180",
+      "label": "Standing · 180°",
+      "asset": "assets/poses/model-turnaround/standing/standing-180.png",
+      "facingDegrees": 180,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-210",
+      "label": "Standing · 210°",
+      "asset": "assets/poses/model-turnaround/standing/standing-210.png",
+      "facingDegrees": 210,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-240",
+      "label": "Standing · 240°",
+      "asset": "assets/poses/model-turnaround/standing/standing-240.png",
+      "facingDegrees": 240,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-270",
+      "label": "Standing · 270°",
+      "asset": "assets/poses/model-turnaround/standing/standing-270.png",
+      "facingDegrees": 270,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-300",
+      "label": "Standing · 300°",
+      "asset": "assets/poses/model-turnaround/standing/standing-300.png",
+      "facingDegrees": 300,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "standing-330",
+      "label": "Standing · 330°",
+      "asset": "assets/poses/model-turnaround/standing/standing-330.png",
+      "facingDegrees": 330,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "three-quarter-left",
+      "label": "Three-quarter left",
+      "asset": "assets/poses/model-turnaround/three-quarter-left.png",
+      "facingDegrees": 315,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    },
+    {
+      "id": "three-quarter-right",
+      "label": "Three-quarter right",
+      "asset": "assets/poses/model-turnaround/three-quarter-right.png",
+      "facingDegrees": 45,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "dimensions": {
+        "width": 1254,
+        "height": 1254
+      },
+      "background": "transparent"
+    }
+  ],
+  "animations": [
+    {
+      "id": "blink-look-around",
+      "label": "Blink / look around",
+      "kind": "frame-sequence",
+      "durationMs": 2440,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "blink-look-around-01",
+          "durationMs": 1100
+        },
+        {
+          "poseId": "blink-look-around-02",
+          "durationMs": 120
+        },
+        {
+          "poseId": "blink-look-around-03",
+          "durationMs": 1100
+        },
+        {
+          "poseId": "blink-look-around-02",
+          "durationMs": 120
+        }
+      ]
+    },
+    {
+      "id": "idle-breathing",
+      "label": "Idle breathing",
+      "kind": "frame-sequence",
+      "durationMs": 2400,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "idle-breathing-01",
+          "durationMs": 400
+        },
+        {
+          "poseId": "idle-breathing-02",
+          "durationMs": 400
+        },
+        {
+          "poseId": "idle-breathing-03",
+          "durationMs": 400
+        },
+        {
+          "poseId": "idle-breathing-04",
+          "durationMs": 400
+        },
+        {
+          "poseId": "idle-breathing-05",
+          "durationMs": 400
+        },
+        {
+          "poseId": "idle-breathing-06",
+          "durationMs": 400
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "label": "Walk left",
+      "kind": "frame-sequence",
+      "durationMs": 800,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "walk-01",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-02",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-03",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-04",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-05",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-06",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-07",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-08",
+          "durationMs": 100
+        }
+      ]
+    },
+    {
+      "id": "walk-forward",
+      "label": "Walk forward",
+      "kind": "frame-sequence",
+      "durationMs": 800,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "walk-forward-01",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-02",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-03",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-04",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-05",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-06",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-07",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-forward-08",
+          "durationMs": 100
+        }
+      ]
+    },
+    {
+      "id": "walk-right",
+      "label": "Walk right",
+      "kind": "frame-sequence",
+      "durationMs": 800,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "walk-right-01",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-02",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-03",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-04",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-05",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-06",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-07",
+          "durationMs": 100
+        },
+        {
+          "poseId": "walk-right-08",
+          "durationMs": 100
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "label": "Run",
+      "kind": "frame-sequence",
+      "durationMs": 540,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "run-01",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-02",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-03",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-04",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-05",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-06",
+          "durationMs": 90
+        }
+      ]
+    },
+    {
+      "id": "run-right",
+      "label": "Run right",
+      "kind": "frame-sequence",
+      "durationMs": 540,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "run-right-01",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-right-02",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-right-03",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-right-04",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-right-05",
+          "durationMs": 90
+        },
+        {
+          "poseId": "run-right-06",
+          "durationMs": 90
+        }
+      ]
+    },
+    {
+      "id": "sit-down",
+      "label": "Sit down",
+      "kind": "frame-sequence",
+      "durationMs": 840,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "sit-down-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "sit-down-02",
+          "durationMs": 120
+        },
+        {
+          "poseId": "sit-down-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "sit-down-04",
+          "durationMs": 120
+        },
+        {
+          "poseId": "sit-down-05",
+          "durationMs": 120
+        },
+        {
+          "poseId": "sit-down-06",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "stand-up",
+      "label": "Stand up",
+      "kind": "frame-sequence",
+      "durationMs": 840,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "stand-up-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "stand-up-02",
+          "durationMs": 120
+        },
+        {
+          "poseId": "stand-up-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "stand-up-04",
+          "durationMs": 120
+        },
+        {
+          "poseId": "stand-up-05",
+          "durationMs": 120
+        },
+        {
+          "poseId": "stand-up-06",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "turn-around",
+      "label": "Turn around",
+      "kind": "frame-sequence",
+      "durationMs": 900,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "turn-around-01",
+          "durationMs": 180
+        },
+        {
+          "poseId": "turn-around-02",
+          "durationMs": 180
+        },
+        {
+          "poseId": "turn-around-03",
+          "durationMs": 180
+        },
+        {
+          "poseId": "turn-around-04",
+          "durationMs": 180
+        },
+        {
+          "poseId": "turn-around-05",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "label": "Jump",
+      "kind": "frame-sequence",
+      "durationMs": 600,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "jump-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "jump-02",
+          "durationMs": 120
+        },
+        {
+          "poseId": "jump-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "jump-04",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "jump-right",
+      "label": "Jump right",
+      "kind": "frame-sequence",
+      "durationMs": 600,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "jump-right-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "jump-right-02",
+          "durationMs": 120
+        },
+        {
+          "poseId": "jump-right-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "jump-right-04",
+          "durationMs": 200
+        }
+      ]
+    },
+    {
+      "id": "fall",
+      "label": "Fall",
+      "kind": "frame-sequence",
+      "durationMs": 520,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "fall-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "fall-02",
+          "durationMs": 140
+        },
+        {
+          "poseId": "fall-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "fall-04",
+          "durationMs": 100
+        }
+      ]
+    },
+    {
+      "id": "fall-right",
+      "label": "Fall right",
+      "kind": "frame-sequence",
+      "durationMs": 520,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "fall-right-01",
+          "durationMs": 160
+        },
+        {
+          "poseId": "fall-right-02",
+          "durationMs": 140
+        },
+        {
+          "poseId": "fall-right-03",
+          "durationMs": 120
+        },
+        {
+          "poseId": "fall-right-04",
+          "durationMs": 100
+        }
+      ]
+    },
+    {
+      "id": "land",
+      "label": "Land",
+      "kind": "frame-sequence",
+      "durationMs": 640,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "land-01",
+          "durationMs": 80
+        },
+        {
+          "poseId": "land-02",
+          "durationMs": 160
+        },
+        {
+          "poseId": "land-03",
+          "durationMs": 160
+        },
+        {
+          "poseId": "land-04",
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "id": "land-right",
+      "label": "Land right",
+      "kind": "frame-sequence",
+      "durationMs": 640,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "land-right-01",
+          "durationMs": 80
+        },
+        {
+          "poseId": "land-right-02",
+          "durationMs": 160
+        },
+        {
+          "poseId": "land-right-03",
+          "durationMs": 160
+        },
+        {
+          "poseId": "land-right-04",
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "id": "tail-swish",
+      "label": "Tail swish",
+      "kind": "frame-sequence",
+      "durationMs": 1080,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "tail-swish-01",
+          "durationMs": 180
+        },
+        {
+          "poseId": "tail-swish-02",
+          "durationMs": 180
+        },
+        {
+          "poseId": "tail-swish-03",
+          "durationMs": 180
+        },
+        {
+          "poseId": "tail-swish-04",
+          "durationMs": 180
+        },
+        {
+          "poseId": "tail-swish-05",
+          "durationMs": 180
+        },
+        {
+          "poseId": "tail-swish-06",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "grooming",
+      "label": "Grooming",
+      "kind": "frame-sequence",
+      "durationMs": 1940,
+      "loop": true,
+      "frames": [
+        {
+          "poseId": "grooming-01",
+          "durationMs": 240
+        },
+        {
+          "poseId": "grooming-02",
+          "durationMs": 180
+        },
+        {
+          "poseId": "grooming-03",
+          "durationMs": 220
+        },
+        {
+          "poseId": "grooming-04",
+          "durationMs": 180
+        },
+        {
+          "poseId": "grooming-05",
+          "durationMs": 160
+        },
+        {
+          "poseId": "grooming-06",
+          "durationMs": 200
+        },
+        {
+          "poseId": "grooming-07",
+          "durationMs": 160
+        },
+        {
+          "poseId": "grooming-08",
+          "durationMs": 180
+        },
+        {
+          "poseId": "grooming-09",
+          "durationMs": 180
+        },
+        {
+          "poseId": "grooming-10",
+          "durationMs": 240
+        }
+      ]
+    },
+    {
+      "id": "happy",
+      "label": "Happy",
+      "kind": "frame-sequence",
+      "durationMs": 760,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "happy-01",
+          "durationMs": 120
+        },
+        {
+          "poseId": "happy-02",
+          "durationMs": 380
+        },
+        {
+          "poseId": "happy-03",
+          "durationMs": 260
+        }
+      ]
+    },
+    {
+      "id": "startled",
+      "label": "Startled",
+      "kind": "frame-sequence",
+      "durationMs": 760,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "startled-01",
+          "durationMs": 120
+        },
+        {
+          "poseId": "startled-02",
+          "durationMs": 380
+        },
+        {
+          "poseId": "startled-03",
+          "durationMs": 260
+        }
+      ]
+    },
+    {
+      "id": "annoyed",
+      "label": "Annoyed",
+      "kind": "frame-sequence",
+      "durationMs": 760,
+      "loop": false,
+      "frames": [
+        {
+          "poseId": "annoyed-01",
+          "durationMs": 120
+        },
+        {
+          "poseId": "annoyed-02",
+          "durationMs": 380
+        },
+        {
+          "poseId": "annoyed-03",
+          "durationMs": 260
+        }
+      ]
+    }
+  ],
+  "modules": [],
+  "adapters": [
+    {
+      "id": "web-bitmap",
+      "version": "0.1.0"
+    }
+  ],
+  "adapterTargets": [
+    {
+      "id": "web-rig",
+      "className": "WebRigAdapter",
+      "version": "0.1.0",
+      "status": "planned",
+      "inclusion": "optional",
+      "enabledByDefault": true,
+      "cost": "free",
+      "runtimeLicense": "project-native",
+      "requires": [
+        "approved-bitmap-turnaround",
+        "engine-neutral-rig"
+      ]
+    },
+    {
+      "id": "rive",
+      "className": "RiveAdapter",
+      "version": "0.1.0",
+      "status": "planned",
+      "inclusion": "optional",
+      "enabledByDefault": false,
+      "cost": "free-runtime",
+      "runtimeLicense": "MIT",
+      "requires": [
+        "approved-bitmap-turnaround",
+        "vectorized-art",
+        "rive-export"
+      ]
+    },
+    {
+      "id": "spine",
+      "className": "SpineAdapter",
+      "version": "0.1.0",
+      "status": "blocked-license",
+      "inclusion": "external",
+      "enabledByDefault": false,
+      "cost": "paid-license",
+      "runtimeLicense": "Spine license required",
+      "requires": [
+        "approved-bitmap-turnaround",
+        "licensed-spine-export"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/poses/animations/annoyed/annoyed-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/animations/annoyed/annoyed-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1158765,
+      "sha256": "97b223a327244969b91f7698cafb8cf35e76f61213489349df5d9ab860e169d0",
+      "digests": {
+        "blake3-256": "55f1227987fa505fd09d1dc3e2c7ee6b461df0c0d505732f25308544cbeb8271",
+        "sha2-256": "97b223a327244969b91f7698cafb8cf35e76f61213489349df5d9ab860e169d0"
+      }
+    },
+    {
+      "path": "assets/poses/animations/annoyed/annoyed-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1077001,
+      "sha256": "3a6fece89a895c0bd918f67a9a487493fcc8598681556fc3836946c250a7468b",
+      "digests": {
+        "blake3-256": "57de25e98f82a5b276e4d7d2a80f7f8c3f87f5883c95896b100765bfcff041e8",
+        "sha2-256": "3a6fece89a895c0bd918f67a9a487493fcc8598681556fc3836946c250a7468b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/blink-look-around/blink-look-around-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 961841,
+      "sha256": "f8ab17e21168f44c07c90c9b5e9315431c15169352af31d1c085bbfcd5e281af",
+      "digests": {
+        "blake3-256": "39dbf740bb2f5d1c9086fb903c015362d8a3b105a7f10edbc157ea9048c70024",
+        "sha2-256": "f8ab17e21168f44c07c90c9b5e9315431c15169352af31d1c085bbfcd5e281af"
+      }
+    },
+    {
+      "path": "assets/poses/animations/blink-look-around/blink-look-around-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 940799,
+      "sha256": "35d6100de4bd47c2e1ee05b59a6a9c99783af21c90fc64ab75b09a45d4de8e84",
+      "digests": {
+        "blake3-256": "364635de2109232f1449c0a4f545dd201f7d354ecb416e3f8e34273f126b1637",
+        "sha2-256": "35d6100de4bd47c2e1ee05b59a6a9c99783af21c90fc64ab75b09a45d4de8e84"
+      }
+    },
+    {
+      "path": "assets/poses/animations/blink-look-around/blink-look-around-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 934284,
+      "sha256": "0a70ab5bb86a529ca0863fd764cd5c7e55bb55fedb2777f005ecb47ed1265df8",
+      "digests": {
+        "blake3-256": "e6058a55fafbc8160dabb83134544f3d8cd2e8df2df24df4198b50fa2ba6c1b5",
+        "sha2-256": "0a70ab5bb86a529ca0863fd764cd5c7e55bb55fedb2777f005ecb47ed1265df8"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall-right/fall-right-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1003858,
+      "sha256": "349914da805a9148551f9113b873847d9764e24e5de32954f9f807be5255d129",
+      "digests": {
+        "blake3-256": "5cf0c45d1c435b4ee00bd376fb5c04fc2a43c7360289a8806853abbdc1419841",
+        "sha2-256": "349914da805a9148551f9113b873847d9764e24e5de32954f9f807be5255d129"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall-right/fall-right-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1082541,
+      "sha256": "6de219ad7fbfa3aec7a418abb623329ed2c971c4f376f897d6d699a8e5022be7",
+      "digests": {
+        "blake3-256": "a61585e66d208d2a4c0d7208f8f59b0cf8abea539440dc482d92f0cff356decb",
+        "sha2-256": "6de219ad7fbfa3aec7a418abb623329ed2c971c4f376f897d6d699a8e5022be7"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall-right/fall-right-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 981206,
+      "sha256": "6c45b34a43a099cfde8dd064f5a3d7cd94b98068b0a2f56797a72516baf93343",
+      "digests": {
+        "blake3-256": "1517503692a7d572fd639762f6be407f299c76b9cff568fa27f2ba6cdb9eecfe",
+        "sha2-256": "6c45b34a43a099cfde8dd064f5a3d7cd94b98068b0a2f56797a72516baf93343"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall-right/fall-right-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 976126,
+      "sha256": "9c6aa7bc923fb55755e1cb83ae4ae3381f2912b69807fe6425844cd3a48e280f",
+      "digests": {
+        "blake3-256": "5af7c7d6fe04d8fddb801f1716934af9e18fcf83d9590d327524882cf6ffe5c0",
+        "sha2-256": "9c6aa7bc923fb55755e1cb83ae4ae3381f2912b69807fe6425844cd3a48e280f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall/fall-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 973433,
+      "sha256": "96fafa9a69946c11da61971baaa86dbc17dca247fc3b81158da8d68bc7bc518a",
+      "digests": {
+        "blake3-256": "b7fcf487af47630b930047c9b6e309d42fb7dbd443939f4b3477cab7125b199c",
+        "sha2-256": "96fafa9a69946c11da61971baaa86dbc17dca247fc3b81158da8d68bc7bc518a"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall/fall-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1053110,
+      "sha256": "23b132f87f1f8ce06c4d87806269b35b778faba39654e6c2400ab2c22d1f2e66",
+      "digests": {
+        "blake3-256": "3e1e3bbb8c66b8c827f032f0ac2c12f1c346a0b64096af65608b572135537b31",
+        "sha2-256": "23b132f87f1f8ce06c4d87806269b35b778faba39654e6c2400ab2c22d1f2e66"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall/fall-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 943695,
+      "sha256": "c1e84ac01b2adb97be137c3f417486d97fd608aa434b98c61aca98ed9a841a0d",
+      "digests": {
+        "blake3-256": "16c14200ed0412985c3b2b885f331316e9a63a2826d79d86e1c939df0ce99fb7",
+        "sha2-256": "c1e84ac01b2adb97be137c3f417486d97fd608aa434b98c61aca98ed9a841a0d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/fall/fall-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 943313,
+      "sha256": "ea9c2a36c4b0494ccd7a541de1dc090751aba7d09ee3f56b31c781c7918a91cf",
+      "digests": {
+        "blake3-256": "0835cb2844632bd4a04c09a4cd635c2064713bb51b042362f4ef3a1bb073527d",
+        "sha2-256": "ea9c2a36c4b0494ccd7a541de1dc090751aba7d09ee3f56b31c781c7918a91cf"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1195087,
+      "sha256": "624afb5a1dee354a6ad135b5cdd8de4ab2bf7cf82cbe9202c0b3cb21fc79141f",
+      "digests": {
+        "blake3-256": "37be8b507fabc32bc6d76c3e452ae830be042737201435219f4b2c9d285505ac",
+        "sha2-256": "624afb5a1dee354a6ad135b5cdd8de4ab2bf7cf82cbe9202c0b3cb21fc79141f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1123191,
+      "sha256": "4c3fb2b29bc5e81e39d57c3793b62a590f7ffd26bf4fc88bb0b0979b9d4c901b",
+      "digests": {
+        "blake3-256": "021f6fa8ef4c7412e6c8c8841dbca42a991dd190407ce8474834c37130b0ddfe",
+        "sha2-256": "4c3fb2b29bc5e81e39d57c3793b62a590f7ffd26bf4fc88bb0b0979b9d4c901b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1062168,
+      "sha256": "bcbd08f38ec4d247c532a7290a1e8b499483141de32cc37379698b7a8410f7e2",
+      "digests": {
+        "blake3-256": "38b50e9500145985549f8f2fbd6ab8fb8377ea9d6ec3a768c43bce26b9f5de58",
+        "sha2-256": "bcbd08f38ec4d247c532a7290a1e8b499483141de32cc37379698b7a8410f7e2"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1138297,
+      "sha256": "67d3c658a665243c67c944f6ce58b91163d92e67c1c9f220e4c346c3f3ddf330",
+      "digests": {
+        "blake3-256": "a9639425ab733b5bd38f0ed4719b4266d079428f6bce4fe23b3d8ea9010b2b5d",
+        "sha2-256": "67d3c658a665243c67c944f6ce58b91163d92e67c1c9f220e4c346c3f3ddf330"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1128591,
+      "sha256": "7f71a41e7e989744b41f07df68d471de43aed473f53660f865e98c61244d013d",
+      "digests": {
+        "blake3-256": "6af8bbeddee26405398f702c1fca3561b49fc6d82571e4244b80165b1f9c69d8",
+        "sha2-256": "7f71a41e7e989744b41f07df68d471de43aed473f53660f865e98c61244d013d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-07.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1138297,
+      "sha256": "67d3c658a665243c67c944f6ce58b91163d92e67c1c9f220e4c346c3f3ddf330",
+      "digests": {
+        "blake3-256": "a9639425ab733b5bd38f0ed4719b4266d079428f6bce4fe23b3d8ea9010b2b5d",
+        "sha2-256": "67d3c658a665243c67c944f6ce58b91163d92e67c1c9f220e4c346c3f3ddf330"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-08.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1062168,
+      "sha256": "bcbd08f38ec4d247c532a7290a1e8b499483141de32cc37379698b7a8410f7e2",
+      "digests": {
+        "blake3-256": "38b50e9500145985549f8f2fbd6ab8fb8377ea9d6ec3a768c43bce26b9f5de58",
+        "sha2-256": "bcbd08f38ec4d247c532a7290a1e8b499483141de32cc37379698b7a8410f7e2"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-09.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1195087,
+      "sha256": "624afb5a1dee354a6ad135b5cdd8de4ab2bf7cf82cbe9202c0b3cb21fc79141f",
+      "digests": {
+        "blake3-256": "37be8b507fabc32bc6d76c3e452ae830be042737201435219f4b2c9d285505ac",
+        "sha2-256": "624afb5a1dee354a6ad135b5cdd8de4ab2bf7cf82cbe9202c0b3cb21fc79141f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/grooming/grooming-10.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/animations/happy/happy-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/animations/happy/happy-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1303325,
+      "sha256": "99af17603244c230bd3d7b1c19c139aa93288c0e7ad241de2a44578fa9d71b0e",
+      "digests": {
+        "blake3-256": "0b5b09688bd9894ff616a90ae806013356b8fb0d169bfdc7971f1b2cab309520",
+        "sha2-256": "99af17603244c230bd3d7b1c19c139aa93288c0e7ad241de2a44578fa9d71b0e"
+      }
+    },
+    {
+      "path": "assets/poses/animations/happy/happy-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1114688,
+      "sha256": "e28c97417d535e47d7ba8f40aab9178e199a42810736df103750a73198bf7974",
+      "digests": {
+        "blake3-256": "93b408d2caa4217635fb84133220a4f948ecd1171c569ce9c8d411eb0ecf7080",
+        "sha2-256": "e28c97417d535e47d7ba8f40aab9178e199a42810736df103750a73198bf7974"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 959023,
+      "sha256": "28ce2b25d26d3f760014e2ac718fc68bf4cb174d64f1bc3bd62c9ef28b6e22ca",
+      "digests": {
+        "blake3-256": "90c095d61178f8d617f446c635ed999c327f5fb8c72c3ad3e7c107e33cb51d73",
+        "sha2-256": "28ce2b25d26d3f760014e2ac718fc68bf4cb174d64f1bc3bd62c9ef28b6e22ca"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 946199,
+      "sha256": "e5c5848438671314ce929199bfd10d6e5909a61057013434e5cd1fbc80b617eb",
+      "digests": {
+        "blake3-256": "34c1f6c470ca73cb3c6c752f26d6bd81df7b306a0e375d026ba2c893c50d26b7",
+        "sha2-256": "e5c5848438671314ce929199bfd10d6e5909a61057013434e5cd1fbc80b617eb"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 962632,
+      "sha256": "3039494185b28f4d2744df21fe0aad526915647fc8c7b6f6002cae29be1131d0",
+      "digests": {
+        "blake3-256": "34a652d349d0b9c007e5ddca06b56f478d19fa1b2d8ad0e89f453b9675f3a700",
+        "sha2-256": "3039494185b28f4d2744df21fe0aad526915647fc8c7b6f6002cae29be1131d0"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 887463,
+      "sha256": "6dd51c7a78de5ff5cf2a30274a461187880d1ca1571e375ff2c45a7843d9003d",
+      "digests": {
+        "blake3-256": "c89322de40f84f9ccae5f4e5ac3f114980ddbee11a6a5bc9b24d205e4fa92ac8",
+        "sha2-256": "6dd51c7a78de5ff5cf2a30274a461187880d1ca1571e375ff2c45a7843d9003d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 883044,
+      "sha256": "6782844cd53d59199816f73a5f54c5be8ba9f3effd23ce1044b6c42428d05628",
+      "digests": {
+        "blake3-256": "961916632b124ab67afa4870a154721d9c9c8655a319480d0457e02b4e04f61a",
+        "sha2-256": "6782844cd53d59199816f73a5f54c5be8ba9f3effd23ce1044b6c42428d05628"
+      }
+    },
+    {
+      "path": "assets/poses/animations/idle-breathing/idle-breathing-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 916327,
+      "sha256": "720d8e8597005c0f6a02f988e7496a0a5535632e4e5428f1f4fc50ea690a538a",
+      "digests": {
+        "blake3-256": "86b0cc010c51759aa3daf8432de43c50a90489597864f4a9fdcf0571c54da604",
+        "sha2-256": "720d8e8597005c0f6a02f988e7496a0a5535632e4e5428f1f4fc50ea690a538a"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump-right/jump-right-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1143546,
+      "sha256": "6b511c0010b886e51f0cc9e387ee8f582b5cd0cedee48f8badfbbad648505b46",
+      "digests": {
+        "blake3-256": "4753d08af96573e723271434b7dd6b2040c2bc40d35479a077515527ce885dee",
+        "sha2-256": "6b511c0010b886e51f0cc9e387ee8f582b5cd0cedee48f8badfbbad648505b46"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump-right/jump-right-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 995978,
+      "sha256": "46c8f8ff45863fca37002a03328cd53e571750a496e7a950d1e73da6434a38f1",
+      "digests": {
+        "blake3-256": "fefb1ce18dc6117b104f7d5e64bed8a3cab5d81426b310b067f552b23015ac64",
+        "sha2-256": "46c8f8ff45863fca37002a03328cd53e571750a496e7a950d1e73da6434a38f1"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump-right/jump-right-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 940450,
+      "sha256": "b1f32d5db94fdbfc8ba30f5c2a17f53b6ccb8cf456a7f170343f9bf32ef9c41c",
+      "digests": {
+        "blake3-256": "fc1d35514ec4585aaf95340ff81ad28e3fbef7b8175d73d24de1194c28d1cea5",
+        "sha2-256": "b1f32d5db94fdbfc8ba30f5c2a17f53b6ccb8cf456a7f170343f9bf32ef9c41c"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump-right/jump-right-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1003858,
+      "sha256": "349914da805a9148551f9113b873847d9764e24e5de32954f9f807be5255d129",
+      "digests": {
+        "blake3-256": "5cf0c45d1c435b4ee00bd376fb5c04fc2a43c7360289a8806853abbdc1419841",
+        "sha2-256": "349914da805a9148551f9113b873847d9764e24e5de32954f9f807be5255d129"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump/jump-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1119588,
+      "sha256": "60e95bd12f9ca6e94dcf0bb72a1f56a43b8a9dce28b456d431b41ccf65625055",
+      "digests": {
+        "blake3-256": "f5481bf24d9c28f9117da2d79f103a92cba2c21908a36e834794487ac43631da",
+        "sha2-256": "60e95bd12f9ca6e94dcf0bb72a1f56a43b8a9dce28b456d431b41ccf65625055"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump/jump-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 962555,
+      "sha256": "23493e880ceed64f775a5ad4f4276024fc632752998317ebf2d7e747c0d65ad6",
+      "digests": {
+        "blake3-256": "b11f09d3bd61b053aac77a050f238e0af30cbe96d04f9e9a234d23c8adfc67ba",
+        "sha2-256": "23493e880ceed64f775a5ad4f4276024fc632752998317ebf2d7e747c0d65ad6"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump/jump-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 910520,
+      "sha256": "86086b81e0996a413ee55ca92d78f9a315a43e1f95a051848e5e535420155abe",
+      "digests": {
+        "blake3-256": "8b9db4a3e3bc3d458bff17380876631f7010582d231604940cbf115647f7d681",
+        "sha2-256": "86086b81e0996a413ee55ca92d78f9a315a43e1f95a051848e5e535420155abe"
+      }
+    },
+    {
+      "path": "assets/poses/animations/jump/jump-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 973433,
+      "sha256": "96fafa9a69946c11da61971baaa86dbc17dca247fc3b81158da8d68bc7bc518a",
+      "digests": {
+        "blake3-256": "b7fcf487af47630b930047c9b6e309d42fb7dbd443939f4b3477cab7125b199c",
+        "sha2-256": "96fafa9a69946c11da61971baaa86dbc17dca247fc3b81158da8d68bc7bc518a"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land-right/land-right-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 976126,
+      "sha256": "9c6aa7bc923fb55755e1cb83ae4ae3381f2912b69807fe6425844cd3a48e280f",
+      "digests": {
+        "blake3-256": "5af7c7d6fe04d8fddb801f1716934af9e18fcf83d9590d327524882cf6ffe5c0",
+        "sha2-256": "9c6aa7bc923fb55755e1cb83ae4ae3381f2912b69807fe6425844cd3a48e280f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land-right/land-right-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 933535,
+      "sha256": "e1b6eb83e0b2a0cd2a49108be91c6149652f29bd8d6c6c8052a674dbaef28629",
+      "digests": {
+        "blake3-256": "8feeb100dcb0f54e160d829fdf3333cf519f2c3d0b25382ed8cbbed80cb046d0",
+        "sha2-256": "e1b6eb83e0b2a0cd2a49108be91c6149652f29bd8d6c6c8052a674dbaef28629"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land-right/land-right-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1184715,
+      "sha256": "c2cccb82c4bda51c54c3e940b17555e9438724c40d026738000e50acec2ecf78",
+      "digests": {
+        "blake3-256": "699dcdc39d378804daa5bfa1e5ffbafee70d6f848e93e4c7c15fa43c242f8b47",
+        "sha2-256": "c2cccb82c4bda51c54c3e940b17555e9438724c40d026738000e50acec2ecf78"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land-right/land-right-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1275239,
+      "sha256": "72f49281ce2d57170f70774ecc1ab4838579476bc996290e02ecb7bafae5e2fb",
+      "digests": {
+        "blake3-256": "a6764acc0d4713e628435badb5a745fb85f505a6975ab89f7c4a272113e760e9",
+        "sha2-256": "72f49281ce2d57170f70774ecc1ab4838579476bc996290e02ecb7bafae5e2fb"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land/land-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 943313,
+      "sha256": "ea9c2a36c4b0494ccd7a541de1dc090751aba7d09ee3f56b31c781c7918a91cf",
+      "digests": {
+        "blake3-256": "0835cb2844632bd4a04c09a4cd635c2064713bb51b042362f4ef3a1bb073527d",
+        "sha2-256": "ea9c2a36c4b0494ccd7a541de1dc090751aba7d09ee3f56b31c781c7918a91cf"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land/land-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 899512,
+      "sha256": "489865acd04959364b1ab2c252108e735a018b544bd8090956da90617a5cd845",
+      "digests": {
+        "blake3-256": "f7c7b1ff3bc00a1cefcdda2fa5ee36b97749f54277231c3ac5ed4d15b030ef8f",
+        "sha2-256": "489865acd04959364b1ab2c252108e735a018b544bd8090956da90617a5cd845"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land/land-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1150723,
+      "sha256": "b84178da8d489cc9db8527786435d133548010ef03c064e0026ba6730a6ff8a9",
+      "digests": {
+        "blake3-256": "da98b4616ead5499f9462a1537e404f72b086576a8fbe16e9a9065e935b8f8b3",
+        "sha2-256": "b84178da8d489cc9db8527786435d133548010ef03c064e0026ba6730a6ff8a9"
+      }
+    },
+    {
+      "path": "assets/poses/animations/land/land-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1237311,
+      "sha256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983",
+      "digests": {
+        "blake3-256": "8f0a04c1073fc59ddc9825a192f1b27361b5bd449b5706801a09f9faed868c1a",
+        "sha2-256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 856493,
+      "sha256": "90f80ccbd531df8141d4fd2083ff5ab94c77b302570ca5a6ba311aabc2859c1f",
+      "digests": {
+        "blake3-256": "6e997d1bb1157468bd4e015393800b647d68ac01459fc3c31f2fffb2398a98b8",
+        "sha2-256": "90f80ccbd531df8141d4fd2083ff5ab94c77b302570ca5a6ba311aabc2859c1f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 788777,
+      "sha256": "809a5acaff7b52a8ea16c904b1a5b0cd2c1909ec6ecd7e48e135a05981cd4ed5",
+      "digests": {
+        "blake3-256": "84e76283719ef6f4d4bb6b4594599da861650c82fc94815cb9771d08ddfae0da",
+        "sha2-256": "809a5acaff7b52a8ea16c904b1a5b0cd2c1909ec6ecd7e48e135a05981cd4ed5"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 863165,
+      "sha256": "c8ae1257c29d20f1d9ac76b24afd23fb173535f07458d0b49f3afc0ed88461fe",
+      "digests": {
+        "blake3-256": "af2cbef29100c0117ca7c30e753686db98e9fb0994fc97b4a332c9de90a5abce",
+        "sha2-256": "c8ae1257c29d20f1d9ac76b24afd23fb173535f07458d0b49f3afc0ed88461fe"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 793537,
+      "sha256": "66da210dd57b436ef9fc7f9d732d27092cc102dc3595cca725658c467426f5e3",
+      "digests": {
+        "blake3-256": "cae113088c48be3972f8513be1fb2fce976d9859dde31f689f4a7648d1d8e773",
+        "sha2-256": "66da210dd57b436ef9fc7f9d732d27092cc102dc3595cca725658c467426f5e3"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 757956,
+      "sha256": "f94d35d49c05b0598379b736dc77c7b4d04a181448909e575d9f35158702b3b2",
+      "digests": {
+        "blake3-256": "bbb4b957c78a8b687646c8d66c596c605a75af9485371cc23ea885fc43ed6be5",
+        "sha2-256": "f94d35d49c05b0598379b736dc77c7b4d04a181448909e575d9f35158702b3b2"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run-right/run-right-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 920318,
+      "sha256": "e5d0bf4e582ee14b43a28e7d845493cdc5f3c136ec7620b536fba3fd5bf59697",
+      "digests": {
+        "blake3-256": "12cfff10b5e104f8e5b8b31a361821bb60d604de0b6b81e387f6f00dc5e431b9",
+        "sha2-256": "e5d0bf4e582ee14b43a28e7d845493cdc5f3c136ec7620b536fba3fd5bf59697"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 834338,
+      "sha256": "169fdb9bfd780204261dc1dbcffc65b4b908ebd30214583bc4cc50eacc96986a",
+      "digests": {
+        "blake3-256": "9029fae74a253d0800b4d3b551b23c2e9efef32f543aa660f3467f8cd7d8a035",
+        "sha2-256": "169fdb9bfd780204261dc1dbcffc65b4b908ebd30214583bc4cc50eacc96986a"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 761926,
+      "sha256": "c04f4e5b9b1a458a5ed70ae47ddb2c1b414d8438f5f12a075629c47ed7cad0df",
+      "digests": {
+        "blake3-256": "9d99e2ddbd6d48bd39a1fbf1abc76e4c31334b284666587764a0b2a5926c2504",
+        "sha2-256": "c04f4e5b9b1a458a5ed70ae47ddb2c1b414d8438f5f12a075629c47ed7cad0df"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 833208,
+      "sha256": "e05faf1d1e6e0ee4cb37f1c660e6040c168d889e3d5018cd35fcfb28bc6ae149",
+      "digests": {
+        "blake3-256": "c0e8ca9beb5fad83946b5699a159286d7e772affb65d241da17a55656974fc63",
+        "sha2-256": "e05faf1d1e6e0ee4cb37f1c660e6040c168d889e3d5018cd35fcfb28bc6ae149"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 771182,
+      "sha256": "6aab1fef73fac7b2973e533a1c6ea602cec975b16b492d767114f10480511194",
+      "digests": {
+        "blake3-256": "352975d80f684b968d82305bd7acda695a5a706bcc02476c031b44ec9f9e590d",
+        "sha2-256": "6aab1fef73fac7b2973e533a1c6ea602cec975b16b492d767114f10480511194"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 729257,
+      "sha256": "72849a5bb64c4a55f82d59485c18f224ee6699aa13dfe2aed999d868c890ec68",
+      "digests": {
+        "blake3-256": "bd26e4e8ed575a2b322c70a9613908e6ba8b32b427f99720e2995349efb69493",
+        "sha2-256": "72849a5bb64c4a55f82d59485c18f224ee6699aa13dfe2aed999d868c890ec68"
+      }
+    },
+    {
+      "path": "assets/poses/animations/run/run-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 895230,
+      "sha256": "3de5bec5ecbe545f77de9dfcafa0c8e6e20cf9ab01a02103dd5c8261ffed31c0",
+      "digests": {
+        "blake3-256": "67d379bfd98e8b55486e61e9e6859f29b0a4106938d21dbbdb0e6143ebf11cc1",
+        "sha2-256": "3de5bec5ecbe545f77de9dfcafa0c8e6e20cf9ab01a02103dd5c8261ffed31c0"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1277949,
+      "sha256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b",
+      "digests": {
+        "blake3-256": "41492eb98c86844aa32c0ba840d69c03aebb16d7f3570efcfd9fd7e649785976",
+        "sha2-256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1079609,
+      "sha256": "5d3b74fe065d9b50db46a945d77ed69e5780c8b5655769ec9a8492e332f45abf",
+      "digests": {
+        "blake3-256": "256e6b3c94dd87ce4bcf80f3bde988d0dd0c16dc219293227d60b8cba0bda05f",
+        "sha2-256": "5d3b74fe065d9b50db46a945d77ed69e5780c8b5655769ec9a8492e332f45abf"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1015971,
+      "sha256": "2ef8ef1cfc5f559077201194598f88ca7ccf64965f5d581ac54b2b7c8cca71ff",
+      "digests": {
+        "blake3-256": "23dff753c5d855127e8e1ed1269d59a35d375b24415b425545a26687f9ea4c1b",
+        "sha2-256": "2ef8ef1cfc5f559077201194598f88ca7ccf64965f5d581ac54b2b7c8cca71ff"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1149248,
+      "sha256": "5ddde650fb1a3f309a70506b44a4b46fef80044b44a92e52370adbfd1547c3ac",
+      "digests": {
+        "blake3-256": "b5b9fda822651b3ea05e64981fd8e6ce952454f91f8e4fb7d11aa2254f09f0c5",
+        "sha2-256": "5ddde650fb1a3f309a70506b44a4b46fef80044b44a92e52370adbfd1547c3ac"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1051935,
+      "sha256": "9ca827001745cf941b4fed4bd9cfaadca449b3659a4607eb51c290e1dc1c2066",
+      "digests": {
+        "blake3-256": "9327737b28544e1282990deba61f5d6388bd229feabeb8c64a2416dd8bcf98f0",
+        "sha2-256": "9ca827001745cf941b4fed4bd9cfaadca449b3659a4607eb51c290e1dc1c2066"
+      }
+    },
+    {
+      "path": "assets/poses/animations/sit-down/sit-down-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1064506,
+      "sha256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f",
+      "digests": {
+        "blake3-256": "f677bcc0d115b3079ff6ebaf272e960df36a49d4bbc4ea181d9aecb25cfbb10f",
+        "sha2-256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1064506,
+      "sha256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f",
+      "digests": {
+        "blake3-256": "f677bcc0d115b3079ff6ebaf272e960df36a49d4bbc4ea181d9aecb25cfbb10f",
+        "sha2-256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1051935,
+      "sha256": "9ca827001745cf941b4fed4bd9cfaadca449b3659a4607eb51c290e1dc1c2066",
+      "digests": {
+        "blake3-256": "9327737b28544e1282990deba61f5d6388bd229feabeb8c64a2416dd8bcf98f0",
+        "sha2-256": "9ca827001745cf941b4fed4bd9cfaadca449b3659a4607eb51c290e1dc1c2066"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1149248,
+      "sha256": "5ddde650fb1a3f309a70506b44a4b46fef80044b44a92e52370adbfd1547c3ac",
+      "digests": {
+        "blake3-256": "b5b9fda822651b3ea05e64981fd8e6ce952454f91f8e4fb7d11aa2254f09f0c5",
+        "sha2-256": "5ddde650fb1a3f309a70506b44a4b46fef80044b44a92e52370adbfd1547c3ac"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1015971,
+      "sha256": "2ef8ef1cfc5f559077201194598f88ca7ccf64965f5d581ac54b2b7c8cca71ff",
+      "digests": {
+        "blake3-256": "23dff753c5d855127e8e1ed1269d59a35d375b24415b425545a26687f9ea4c1b",
+        "sha2-256": "2ef8ef1cfc5f559077201194598f88ca7ccf64965f5d581ac54b2b7c8cca71ff"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1079609,
+      "sha256": "5d3b74fe065d9b50db46a945d77ed69e5780c8b5655769ec9a8492e332f45abf",
+      "digests": {
+        "blake3-256": "256e6b3c94dd87ce4bcf80f3bde988d0dd0c16dc219293227d60b8cba0bda05f",
+        "sha2-256": "5d3b74fe065d9b50db46a945d77ed69e5780c8b5655769ec9a8492e332f45abf"
+      }
+    },
+    {
+      "path": "assets/poses/animations/stand-up/stand-up-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1277949,
+      "sha256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b",
+      "digests": {
+        "blake3-256": "41492eb98c86844aa32c0ba840d69c03aebb16d7f3570efcfd9fd7e649785976",
+        "sha2-256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/startled/startled-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/animations/startled/startled-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1464193,
+      "sha256": "1fc4495fc7145c5cb0dfeb36781cb243cb0db7a64931ebe61ea449157fc6894e",
+      "digests": {
+        "blake3-256": "95ea8d64822c76315281b68508c62ded21dbc1ab0fa802cdb59edcc9f5134c6e",
+        "sha2-256": "1fc4495fc7145c5cb0dfeb36781cb243cb0db7a64931ebe61ea449157fc6894e"
+      }
+    },
+    {
+      "path": "assets/poses/animations/startled/startled-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1171333,
+      "sha256": "2aa61ad5dd3be2071fdf311ecfa1d8b5c03035bacd54688f0ccc7b05bdf9a308",
+      "digests": {
+        "blake3-256": "bc063cd8bbd12841de85fe676f309e9e3a39f1c478786d02cdade136dc759353",
+        "sha2-256": "2aa61ad5dd3be2071fdf311ecfa1d8b5c03035bacd54688f0ccc7b05bdf9a308"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1089969,
+      "sha256": "425968e08cb63f72491854ee3141224adc7516b60fc3ae5c65cb31d8977f77c6",
+      "digests": {
+        "blake3-256": "2240efccc45880c313ab625b44191c624aa1d24f8da449644a3e2a094add573d",
+        "sha2-256": "425968e08cb63f72491854ee3141224adc7516b60fc3ae5c65cb31d8977f77c6"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 992916,
+      "sha256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19",
+      "digests": {
+        "blake3-256": "e0295a5fa57734b0270f2e190f8c72cc6ee22f3b4838f006556652e19006e293",
+        "sha2-256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1136821,
+      "sha256": "07be688d8fe47478323af78965000cc0e359d576fd523c11becec95207764236",
+      "digests": {
+        "blake3-256": "25e62e9ff6c0146f7c66aa50345ffecbaf7b954f497e1533aaee0bbb3011b203",
+        "sha2-256": "07be688d8fe47478323af78965000cc0e359d576fd523c11becec95207764236"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 992916,
+      "sha256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19",
+      "digests": {
+        "blake3-256": "e0295a5fa57734b0270f2e190f8c72cc6ee22f3b4838f006556652e19006e293",
+        "sha2-256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1089969,
+      "sha256": "425968e08cb63f72491854ee3141224adc7516b60fc3ae5c65cb31d8977f77c6",
+      "digests": {
+        "blake3-256": "2240efccc45880c313ab625b44191c624aa1d24f8da449644a3e2a094add573d",
+        "sha2-256": "425968e08cb63f72491854ee3141224adc7516b60fc3ae5c65cb31d8977f77c6"
+      }
+    },
+    {
+      "path": "assets/poses/animations/tail-swish/tail-swish-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 992916,
+      "sha256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19",
+      "digests": {
+        "blake3-256": "e0295a5fa57734b0270f2e190f8c72cc6ee22f3b4838f006556652e19006e293",
+        "sha2-256": "e87430e7d5ecc7f6c35fc6c474ddde756d06a679d5b9ed21d77adda5e7529e19"
+      }
+    },
+    {
+      "path": "assets/poses/animations/turn-around/turn-around-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 800204,
+      "sha256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b",
+      "digests": {
+        "blake3-256": "1a2cb5c29aa488c689f0cc2d918ceba125c653b8d0064a5ba061c9bc3bf52e10",
+        "sha2-256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/turn-around/turn-around-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1237311,
+      "sha256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983",
+      "digests": {
+        "blake3-256": "8f0a04c1073fc59ddc9825a192f1b27361b5bd449b5706801a09f9faed868c1a",
+        "sha2-256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983"
+      }
+    },
+    {
+      "path": "assets/poses/animations/turn-around/turn-around-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 732162,
+      "sha256": "aceffff3293cf844dad7bb843c8d6280cca856b9600771dfdf666a95223b7561",
+      "digests": {
+        "blake3-256": "2779db744cc97addc5225713b05c9b8c02a8c7275a6dd415f47ee021c917f9bb",
+        "sha2-256": "aceffff3293cf844dad7bb843c8d6280cca856b9600771dfdf666a95223b7561"
+      }
+    },
+    {
+      "path": "assets/poses/animations/turn-around/turn-around-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1277949,
+      "sha256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b",
+      "digests": {
+        "blake3-256": "41492eb98c86844aa32c0ba840d69c03aebb16d7f3570efcfd9fd7e649785976",
+        "sha2-256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/turn-around/turn-around-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 800204,
+      "sha256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b",
+      "digests": {
+        "blake3-256": "1a2cb5c29aa488c689f0cc2d918ceba125c653b8d0064a5ba061c9bc3bf52e10",
+        "sha2-256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 819980,
+      "sha256": "2bd8ef7d042c17522ebad12b4a6dc6b20e7cd83d5fc237d60ca0607098a4774b",
+      "digests": {
+        "blake3-256": "48927b68272c249b9dca0899b0ee5a8af88d42fd26c461330f9f7bafb1093b36",
+        "sha2-256": "2bd8ef7d042c17522ebad12b4a6dc6b20e7cd83d5fc237d60ca0607098a4774b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 828783,
+      "sha256": "76a210f3d5a4f6dca723acfd4f7cae76edf78d7ccfaaf8b00fa1636ecaf6e8e5",
+      "digests": {
+        "blake3-256": "c4e24068026baa11d9690d0a8eb5f7e5ef50b5ca8f1a40fdc03dd335d56b6620",
+        "sha2-256": "76a210f3d5a4f6dca723acfd4f7cae76edf78d7ccfaaf8b00fa1636ecaf6e8e5"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 813928,
+      "sha256": "c89ad188c9b0635e0e11bbc5cf8549acc25ad2fd08ae791c6529903a70555d20",
+      "digests": {
+        "blake3-256": "6578cef9ce4348643c7101024aa2ec0d8b597748e20e59015f79c9c50c5e3138",
+        "sha2-256": "c89ad188c9b0635e0e11bbc5cf8549acc25ad2fd08ae791c6529903a70555d20"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 840772,
+      "sha256": "fdeb023d455ece1451be8dc3154179b0b2ae8f38099edf90a6c0e0a4ff8255aa",
+      "digests": {
+        "blake3-256": "0e4363d9cf3a510f4734ada2150da4af7e8fbe42ee549cca12df59153495d54a",
+        "sha2-256": "fdeb023d455ece1451be8dc3154179b0b2ae8f38099edf90a6c0e0a4ff8255aa"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 842734,
+      "sha256": "a4344844d9bbf5313aa21fc549b10783bef8a51278a51b9c513e3bcffea81d4d",
+      "digests": {
+        "blake3-256": "da33f7f1b1556a725cc80391aabe0ebdca979bfa7523fc5466d56fde0f6a3f86",
+        "sha2-256": "a4344844d9bbf5313aa21fc549b10783bef8a51278a51b9c513e3bcffea81d4d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 861842,
+      "sha256": "f188e4d7b8ad4e50712c09b7546486c73701ffe0e23901de7526ae518e1fd315",
+      "digests": {
+        "blake3-256": "97b6321a1b33ac4669b167a3dbac9c2a22e375f05eb7c5c867d8aff570aba4ca",
+        "sha2-256": "f188e4d7b8ad4e50712c09b7546486c73701ffe0e23901de7526ae518e1fd315"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-07.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 829580,
+      "sha256": "a236c73d2ae51fd6449f8294cef24648e1479f40dcedf45946271c6c10cdbc63",
+      "digests": {
+        "blake3-256": "876ad32b48909b4b1161caa0aef3a4aa024b28903b57793abc98fc324c2831ad",
+        "sha2-256": "a236c73d2ae51fd6449f8294cef24648e1479f40dcedf45946271c6c10cdbc63"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-forward/walk-forward-08.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 809963,
+      "sha256": "b7e851dcb6c81e8db70aa8a866d018abd927e73f248b5b8cdcf69e4aec92a00b",
+      "digests": {
+        "blake3-256": "d325dbd9aa0e64dd3bc5c483b429286b65cee5f85dd0c9020059be19ee686697",
+        "sha2-256": "b7e851dcb6c81e8db70aa8a866d018abd927e73f248b5b8cdcf69e4aec92a00b"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 873077,
+      "sha256": "68d1207ee9395807a0d4bbadb234ab26a21b52a5fd69bfab9cc3de895998db5c",
+      "digests": {
+        "blake3-256": "d971c2d10b42577fe883a1d7bdb02a54b39491857477f94ed1f1e97013e7a9e7",
+        "sha2-256": "68d1207ee9395807a0d4bbadb234ab26a21b52a5fd69bfab9cc3de895998db5c"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 882651,
+      "sha256": "d6f7895a11a60bb6ed4d3c77b0d1887c014be4ed9c3dbe21fd7a17a59b4c5a63",
+      "digests": {
+        "blake3-256": "f7b270baadf6b7947b3f17ad24e992b12faf000a7af4dc16dc7466a3aa40d986",
+        "sha2-256": "d6f7895a11a60bb6ed4d3c77b0d1887c014be4ed9c3dbe21fd7a17a59b4c5a63"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 833190,
+      "sha256": "d4ce0b0c201e505569abc32765263e8631e5a42eb7669079659e56913d1832d0",
+      "digests": {
+        "blake3-256": "cb5264d742fb9c2e809ac01bc8f742fd655176413123eda97f333e7eb2495ac0",
+        "sha2-256": "d4ce0b0c201e505569abc32765263e8631e5a42eb7669079659e56913d1832d0"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 864946,
+      "sha256": "affb4b85fe8d1d62778af8fee98e8947b5c7a22fb1e44f6e3e0807f086180532",
+      "digests": {
+        "blake3-256": "f314bba7f8b6718af9d0f05719b8df498825dd908d0686acb77dc00789f6805c",
+        "sha2-256": "affb4b85fe8d1d62778af8fee98e8947b5c7a22fb1e44f6e3e0807f086180532"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 931777,
+      "sha256": "50186f3615c8a67b615c4ccee0ca1306097711074141a902027c005612a14ac9",
+      "digests": {
+        "blake3-256": "5ff35780d2966cceddfcad6a62cfd7d69c80dcc9cb795f90d049c083653dddcc",
+        "sha2-256": "50186f3615c8a67b615c4ccee0ca1306097711074141a902027c005612a14ac9"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 971462,
+      "sha256": "8ac173afde4ea856002007974ca4db4c830c8671b9fd9c005d3baeefbef206d8",
+      "digests": {
+        "blake3-256": "f0b975fc1ed1f26260d4da0e30787a19d0de46b978ca641adc2b7f2e051850f8",
+        "sha2-256": "8ac173afde4ea856002007974ca4db4c830c8671b9fd9c005d3baeefbef206d8"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-07.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 975254,
+      "sha256": "6b096a42f3e780b2669d271f260424e41f3edba873de82cb524d4019ab5acdf7",
+      "digests": {
+        "blake3-256": "2b6493a3a83084d3734eb87a16aa49963fdbe57643eef7da883943ff6df5d6ef",
+        "sha2-256": "6b096a42f3e780b2669d271f260424e41f3edba873de82cb524d4019ab5acdf7"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk-right/walk-right-08.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 947655,
+      "sha256": "3b90657673212e8246831780d94c377e5699b5240e9286048744cdcf2cd6bb0c",
+      "digests": {
+        "blake3-256": "ba991cc09fb09dde322ad3c8991a80b43b12fe0edab26823d2f29deb6f5049c6",
+        "sha2-256": "3b90657673212e8246831780d94c377e5699b5240e9286048744cdcf2cd6bb0c"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-01.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 961958,
+      "sha256": "f554cee9eb7632a6c7524d95b21bd4036d45f3d3a5e9094bce38edd22052e8e9",
+      "digests": {
+        "blake3-256": "1ecaa88358571b4625897a45b3514c704ea2532766e20677fae0566d0485c612",
+        "sha2-256": "f554cee9eb7632a6c7524d95b21bd4036d45f3d3a5e9094bce38edd22052e8e9"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-02.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 905253,
+      "sha256": "823c14a4f91e8cdb22d806a5c8625daee1779ba65da34d1ded1007df841fc18d",
+      "digests": {
+        "blake3-256": "b602de4fee9f8e22030b7dc797c3ffafbc4dbfa9180b112e1e100c4a9a77a920",
+        "sha2-256": "823c14a4f91e8cdb22d806a5c8625daee1779ba65da34d1ded1007df841fc18d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-03.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 942875,
+      "sha256": "6263442f8baac24753cace93d13194e6376df96efb321cbda134b45504f6d817",
+      "digests": {
+        "blake3-256": "fac3d2496335bb5c6bcd369ec96a213e2f721fe4baf4d7b3d8ae61c69cc75b00",
+        "sha2-256": "6263442f8baac24753cace93d13194e6376df96efb321cbda134b45504f6d817"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-04.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 946852,
+      "sha256": "2ae084d05b1e400dc8a2f533429c16f59b64e4927adcc485c679d09dc5184c3d",
+      "digests": {
+        "blake3-256": "3def601191ddcc6f27895d39eb8f8b583588d6f99db11e8821fbc5cc8cdedc52",
+        "sha2-256": "2ae084d05b1e400dc8a2f533429c16f59b64e4927adcc485c679d09dc5184c3d"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-05.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 1000002,
+      "sha256": "34653169ecfecd6675107c9ff3255cbe9da43e2713b240680f3bb12432a200a9",
+      "digests": {
+        "blake3-256": "1cfe08b60c28491636c4b4d3423b661c030164abdc5309c5106694f469b0fc44",
+        "sha2-256": "34653169ecfecd6675107c9ff3255cbe9da43e2713b240680f3bb12432a200a9"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-06.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 899271,
+      "sha256": "be96091258530df317ce1493b3bb2ddef6e2b5b394430e276073d5ee61287402",
+      "digests": {
+        "blake3-256": "7ad7082a3e68b4952fb0bad8520501949a6ad42e520d91cff2dd4a551bcce201",
+        "sha2-256": "be96091258530df317ce1493b3bb2ddef6e2b5b394430e276073d5ee61287402"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-07.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 952239,
+      "sha256": "44865d72e7857ca538d7beed860459a7fc610d03ef23fa04d365c4b9228075b0",
+      "digests": {
+        "blake3-256": "9cfc38a64dd368d86cd30c9b215aae5868d251f4bef26f7b14eee4a2f1139549",
+        "sha2-256": "44865d72e7857ca538d7beed860459a7fc610d03ef23fa04d365c4b9228075b0"
+      }
+    },
+    {
+      "path": "assets/poses/animations/walk/walk-08.png",
+      "mediaType": "image/png",
+      "role": "transparent-animation-pose",
+      "bytes": 937321,
+      "sha256": "8dbe04dfc30e3dfb3ed2eec97936ca43616220027bfed633b0e1b3613867ea48",
+      "digests": {
+        "blake3-256": "fe1abc01c438d706aad2ffaf92f56ba955eefa9325e99606217b16465b905f9c",
+        "sha2-256": "8dbe04dfc30e3dfb3ed2eec97936ca43616220027bfed633b0e1b3613867ea48"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/front-seated.png",
+      "mediaType": "image/png",
+      "role": "transparent-pose",
+      "bytes": 303992,
+      "sha256": "3a3af9772bb678678f6a17b3e41a6fcd0cbacf913af48ee7dc106a9f7c93d0f0",
+      "digests": {
+        "blake3-256": "e771722127aa2a6fcf703703da64a7d9da663784e8a51381103accd3c36314d3",
+        "sha2-256": "3a3af9772bb678678f6a17b3e41a6fcd0cbacf913af48ee7dc106a9f7c93d0f0"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/front-standing.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 966445,
+      "sha256": "2692b5b409200908df67efe26f487e80b14d3aefc97ed3ec432297a4fdfda15c",
+      "digests": {
+        "blake3-256": "3da0883bbdd9a5d2969ea38907e9c342db893677d44d46f363d2c4d354fd4f2e",
+        "sha2-256": "2692b5b409200908df67efe26f487e80b14d3aefc97ed3ec432297a4fdfda15c"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/profile-left.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1046436,
+      "sha256": "3322a01df57f0d2027589e32c2ec5113f9593d532c48fd7e13dadb9d5c453d90",
+      "digests": {
+        "blake3-256": "c1b114b1acb3b04e02c2141124de6d5e8b6b98fd129c4494ef08986a171d5dc3",
+        "sha2-256": "3322a01df57f0d2027589e32c2ec5113f9593d532c48fd7e13dadb9d5c453d90"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/profile-right.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 981220,
+      "sha256": "77406c23e6f5c2889dc68e076d5c94ce823424ace93d025936174c19b7a9094e",
+      "digests": {
+        "blake3-256": "28ad9c0d5924de174ae9ecadd449cab627bd156f8ccd7c9654f8e7782395ef55",
+        "sha2-256": "77406c23e6f5c2889dc68e076d5c94ce823424ace93d025936174c19b7a9094e"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/rear-standing.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 830190,
+      "sha256": "f4f33176910c57f95edab724061ee6fd5b0f8bbfc8762a793b7ec90d1b29203c",
+      "digests": {
+        "blake3-256": "4c06cf4e48419e7dc3a6a7df7baae549a5bc0356e1677835b4a2858731ec4ad8",
+        "sha2-256": "f4f33176910c57f95edab724061ee6fd5b0f8bbfc8762a793b7ec90d1b29203c"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-000.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1107634,
+      "sha256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573",
+      "digests": {
+        "blake3-256": "c5294f6fec4ed2c93b7f279db0dd01d3a763d57d79c7573e18e5b33e69ecd855",
+        "sha2-256": "8ddd6942769d5140d1284b1587af30be70d5f50d2da9d4a761cc7b75620c3573"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-030.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1031094,
+      "sha256": "a9dfb4f4054c2bc769e45daec30417e320c2828e07a21db24b6597fd493213a6",
+      "digests": {
+        "blake3-256": "f83f158b1fb20c68bb1176e7588f8150da675de5d690a614ef213ae3f754889b",
+        "sha2-256": "a9dfb4f4054c2bc769e45daec30417e320c2828e07a21db24b6597fd493213a6"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-060.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1147897,
+      "sha256": "714545411b9f72a07141068c9cf6e6d413e892386eb05708d44472cbda0f11ed",
+      "digests": {
+        "blake3-256": "c7e591b3dcf838abd699f6beeebcdf8a37a09021c70481a8a79e9f38a5901d0d",
+        "sha2-256": "714545411b9f72a07141068c9cf6e6d413e892386eb05708d44472cbda0f11ed"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-090.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1064506,
+      "sha256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f",
+      "digests": {
+        "blake3-256": "f677bcc0d115b3079ff6ebaf272e960df36a49d4bbc4ea181d9aecb25cfbb10f",
+        "sha2-256": "0f9e10e049adc4153ddf2da0b6df5b789d23a68971c32cade9fea2447b0c0a1f"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-120.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 912654,
+      "sha256": "7b58d57a0d1668ca61317097b2a1ca91fc62d3ac2fde9aa4d3f349e9a3736414",
+      "digests": {
+        "blake3-256": "939ebbc4b7e3527301b2ab05f04ef0162307c815baf740f2da67b56ad95da42c",
+        "sha2-256": "7b58d57a0d1668ca61317097b2a1ca91fc62d3ac2fde9aa4d3f349e9a3736414"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-150.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1124160,
+      "sha256": "d33a9483ae8a8efedbbe24c449adf7ce9baa9e2b000c7a9e70bc19ed81548789",
+      "digests": {
+        "blake3-256": "01a6380f276a1f01ba0849532029a4908c8541721a7fcb7029ac33d6ac2b4974",
+        "sha2-256": "d33a9483ae8a8efedbbe24c449adf7ce9baa9e2b000c7a9e70bc19ed81548789"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-180.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1003695,
+      "sha256": "9499b06f3c6b066dbe005695c4f92ffba4215b85bbabe2a21963e506e29217ce",
+      "digests": {
+        "blake3-256": "37ce70b1d4259ad438d50d1f8f975a1ff6025d74ff052c197e2a3b81acd8d49d",
+        "sha2-256": "9499b06f3c6b066dbe005695c4f92ffba4215b85bbabe2a21963e506e29217ce"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-210.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1137312,
+      "sha256": "64f5e8b10da236d3bfaf73cf453202f8ef08240325350e4c2a31eabb254346e8",
+      "digests": {
+        "blake3-256": "ce93ae863a04557eb69f45cd38eb65d3043e267261e11678ae850d158beaa0f6",
+        "sha2-256": "64f5e8b10da236d3bfaf73cf453202f8ef08240325350e4c2a31eabb254346e8"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-240.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1067987,
+      "sha256": "3bf479d520ed23e05ccf5c26b7e01b3ebf0e60b2bc78bd37ef81957f979d0ad9",
+      "digests": {
+        "blake3-256": "9d0a8442893ad314016a29815917429898272985b2a632866562a3183af316a5",
+        "sha2-256": "3bf479d520ed23e05ccf5c26b7e01b3ebf0e60b2bc78bd37ef81957f979d0ad9"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-270.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1153531,
+      "sha256": "210d18b9dcb3747b159027cf817acb5a430837e8acea2b9b794349577b098b70",
+      "digests": {
+        "blake3-256": "ec75a890c2b64e352eeb4fd658ca2d262b2a647417347a9358f74b74d08d6131",
+        "sha2-256": "210d18b9dcb3747b159027cf817acb5a430837e8acea2b9b794349577b098b70"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-300.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1355149,
+      "sha256": "4704b185ee1d5986eb6a58c46c585e4df80396d43901a153c2ccb9e8b62e0bf7",
+      "digests": {
+        "blake3-256": "097638bcf92e299b73d91f1260db8c234b302971980af37c09de2ce60161af7f",
+        "sha2-256": "4704b185ee1d5986eb6a58c46c585e4df80396d43901a153c2ccb9e8b62e0bf7"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/seated/seated-330.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1051068,
+      "sha256": "2aba69da765b7eaceeda46af16a5d0a7c3841f60b1695dba2474367978595ff1",
+      "digests": {
+        "blake3-256": "d943c2b5db5381d19945177a20ee00d8bdce81e4e6f180647228330a6f5ae348",
+        "sha2-256": "2aba69da765b7eaceeda46af16a5d0a7c3841f60b1695dba2474367978595ff1"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-000.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 800204,
+      "sha256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b",
+      "digests": {
+        "blake3-256": "1a2cb5c29aa488c689f0cc2d918ceba125c653b8d0064a5ba061c9bc3bf52e10",
+        "sha2-256": "279d935515cd84f1c3e2bf2a30d3db663e0dd8437c36695fc14a3670636bd62b"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-030.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 824131,
+      "sha256": "b4ae1bbf14ee1536eeb4375bad323a5001308adebe23997d4afc9a03994d9979",
+      "digests": {
+        "blake3-256": "21bc3c926ea5ff2b6060d777456fc19ff25dcbd12066144182dc670025e92797",
+        "sha2-256": "b4ae1bbf14ee1536eeb4375bad323a5001308adebe23997d4afc9a03994d9979"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-060.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 950035,
+      "sha256": "b076a585ec5fe9f5dc75405b507f9ec3957ac497871b0bc95e7858e1160cb416",
+      "digests": {
+        "blake3-256": "da698bfcdd04f25d66be3f794ae2f829efef26267bdcfd473d312fa61b50f805",
+        "sha2-256": "b076a585ec5fe9f5dc75405b507f9ec3957ac497871b0bc95e7858e1160cb416"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-090.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1237311,
+      "sha256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983",
+      "digests": {
+        "blake3-256": "8f0a04c1073fc59ddc9825a192f1b27361b5bd449b5706801a09f9faed868c1a",
+        "sha2-256": "87d433d8013b847d1f6dabfcfd166b425b295a8466f30a7c6f3b77b5b98ad983"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-120.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 941782,
+      "sha256": "7da27bee32b69d8e2b540cbf7f36ec6bc850d56c9d861313c714b268cfce2dca",
+      "digests": {
+        "blake3-256": "d81aed3fe75e361d4aa6910f5e511ae0e492cd03517e165edf889a1133f5410a",
+        "sha2-256": "7da27bee32b69d8e2b540cbf7f36ec6bc850d56c9d861313c714b268cfce2dca"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-150.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 769625,
+      "sha256": "16da7f3a68efb8f8ff01b3b5042ec6c3b365e4efdec9fff60971eb6b00059fb0",
+      "digests": {
+        "blake3-256": "6fd72cf1223db43001273a436f20b1d91f304bcae0809e5a4019d1024c57cc08",
+        "sha2-256": "16da7f3a68efb8f8ff01b3b5042ec6c3b365e4efdec9fff60971eb6b00059fb0"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-180.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 732162,
+      "sha256": "aceffff3293cf844dad7bb843c8d6280cca856b9600771dfdf666a95223b7561",
+      "digests": {
+        "blake3-256": "2779db744cc97addc5225713b05c9b8c02a8c7275a6dd415f47ee021c917f9bb",
+        "sha2-256": "aceffff3293cf844dad7bb843c8d6280cca856b9600771dfdf666a95223b7561"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-210.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1074175,
+      "sha256": "5f26dd0c4b12f4e89d1c901b1f6fdf81028fc764f0e2d8af94f8d2e4a2404199",
+      "digests": {
+        "blake3-256": "0f0fade090c8815c014c2512cb8b0378201ebce62d7b27081448a8bc95482595",
+        "sha2-256": "5f26dd0c4b12f4e89d1c901b1f6fdf81028fc764f0e2d8af94f8d2e4a2404199"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-240.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1135530,
+      "sha256": "7394a0f0a2f83aecbdd2f6972efcbfe0892cddd83b42eb690a0f72cbd3383137",
+      "digests": {
+        "blake3-256": "89a7df2409d6ed93e18a1b57ee39c83a37f2bce33df0c5026d8f7d113d4a6df6",
+        "sha2-256": "7394a0f0a2f83aecbdd2f6972efcbfe0892cddd83b42eb690a0f72cbd3383137"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-270.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1277949,
+      "sha256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b",
+      "digests": {
+        "blake3-256": "41492eb98c86844aa32c0ba840d69c03aebb16d7f3570efcfd9fd7e649785976",
+        "sha2-256": "7a4b4db33575b572f2ff22037c6ae20952ec31a8e96b1e54ff313f6f7d7e3d4b"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-300.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 966533,
+      "sha256": "fc94eba0a1b80d815307a8c52cac3339c228bc9a0bad3fcecf194ee13823e5cb",
+      "digests": {
+        "blake3-256": "6a7c23a9f24036e6f3a4a7405ae07106c63737d733886b4540be657bd0ad7752",
+        "sha2-256": "fc94eba0a1b80d815307a8c52cac3339c228bc9a0bad3fcecf194ee13823e5cb"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/standing/standing-330.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 797180,
+      "sha256": "f7bbdc7a4a9d7f0b8255284580824c39e798f0b378fc0ed88b64e4eae275f599",
+      "digests": {
+        "blake3-256": "ca29717dd6585f36a099a8427df6e49840464cc8a4f2f2afca71c0f9727d407f",
+        "sha2-256": "f7bbdc7a4a9d7f0b8255284580824c39e798f0b378fc0ed88b64e4eae275f599"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/three-quarter-left.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 952978,
+      "sha256": "5c0492c1c1c21edd9ac1e457c52b20b04811de31b083cdb1b9e7fbc821455020",
+      "digests": {
+        "blake3-256": "ad57a863adef52bf211f322273656426d4752bf0a795301dea4a9abfc0e2f73e",
+        "sha2-256": "5c0492c1c1c21edd9ac1e457c52b20b04811de31b083cdb1b9e7fbc821455020"
+      }
+    },
+    {
+      "path": "assets/poses/model-turnaround/three-quarter-right.png",
+      "mediaType": "image/png",
+      "role": "transparent-turnaround-pose",
+      "bytes": 1260158,
+      "sha256": "18a1721931399c2249b7246360c1fea5b8caf9dd1b35928416d6aa9a056288a9",
+      "digests": {
+        "blake3-256": "6d6dce3b03905a35e55117c1d4b50eb661da843cb06d430ab3caa02a3687f4fe",
+        "sha2-256": "18a1721931399c2249b7246360c1fea5b8caf9dd1b35928416d6aa9a056288a9"
+      }
+    },
+    {
+      "path": "source/pose-01-original.png",
+      "mediaType": "image/png",
+      "role": "source-reference",
+      "bytes": 519265,
+      "sha256": "32c094a874224a5251ed7705e256818cf85e5479f19384f500fbcb6e38e9b359",
+      "digests": {
+        "blake3-256": "03dd255cf6f75866a75bec090d44d9659c0f10c5cae15a32e9ab72905fe62291",
+        "sha2-256": "32c094a874224a5251ed7705e256818cf85e5479f19384f500fbcb6e38e9b359"
+      }
+    }
+  ],
+  "integrity": {
+    "algorithm": "blake3-256",
+    "canonicalization": "character-pack-file-table-v2",
+    "contentRoot": "6d76265606b08b3a1157e9f88da0a8e211eacbf6290a3056ee872ceb6a353b8f",
+    "legacy": {
+      "algorithm": "sha256",
+      "canonicalization": "character-pack-file-table-v1",
+      "contentRoot": "413da1cbe32c570cfbff1b65aea6045dab0bc7f181ed74151a6ca946be54bed2"
+    }
+  },
+  "proofs": {
+    "version": "1.0",
+    "statement": {
+      "domain": "dregg.character-pack.v1",
+      "relation": "character_pack_commitment_v1",
+      "subject": "character-kit.starlight-cat@1.1.0",
+      "descriptor": {
+        "algorithm": "blake3-256",
+        "value": "7510a146718272bda29677f2522d84170fc08d432e92d3577eac3b4327de0543"
+      },
+      "commitment": {
+        "algorithm": "blake3-256",
+        "value": "6d76265606b08b3a1157e9f88da0a8e211eacbf6290a3056ee872ceb6a353b8f"
+      },
+      "digest": "361cb27d74ead0c829e0119e930c6d8351e2535ff764b79616d47fd25be2d5f4"
+    },
+    "dregg": {
+      "format": "dregg-semantic-receipt-v1",
+      "status": "unanchored",
+      "relation": "character_pack_commitment_v1",
+      "statementDigest": "361cb27d74ead0c829e0119e930c6d8351e2535ff764b79616d47fd25be2d5f4",
+      "requiredReceiptBindings": [
+        "old_root",
+        "program_root",
+        "vk8",
+        "proof",
+        "new_root",
+        "result",
+        "turn_index",
+        "epoch"
+      ],
+      "publicInputs": {
+        "subject": "character-kit.starlight-cat@1.1.0",
+        "descriptor": {
+          "algorithm": "blake3-256",
+          "value": "7510a146718272bda29677f2522d84170fc08d432e92d3577eac3b4327de0543"
+        },
+        "commitment": {
+          "algorithm": "blake3-256",
+          "value": "6d76265606b08b3a1157e9f88da0a8e211eacbf6290a3056ee872ceb6a353b8f"
+        },
+        "statementDigest": "361cb27d74ead0c829e0119e930c6d8351e2535ff764b79616d47fd25be2d5f4"
+      }
+    },
+    "authenticity": {
+      "status": "unsigned",
+      "acceptedSuites": [
+        "ML-DSA-65",
+        "SLH-DSA-SHAKE-128s"
+      ],
+      "legacySuites": [
+        "Ed25519"
+      ]
+    }
+  },
+  "creator": {
+    "displayName": "Creator key not configured",
+    "identifier": "local:unassigned"
+  },
+  "provenance": {
+    "createdAt": "2026-07-29T16:52:29-07:00",
+    "source": "user-supplied-original-bitmap",
+    "extraction": "background-connected flat-colour alpha masks; approved turnaround and animation source RGB pixels preserved",
+    "notes": "Version 1.1.0 adds lossless horizontal bitmap counterparts for run, jump, fall, and land so the Rust/WASM player preserves screen-facing continuity throughout rightward locomotion and the full airborne chain. The existing left jump/fall/land handoffs and sit/stand reverse handoffs remain byte-identical at their boundaries; the derived right chains preserve the same property. Animation graphs remain declarative runtime metadata and contain no executable pack code. No DREGG receipt, post-quantum signature, or creator signature is claimed. Archived 1.0.0 remains byte-for-byte unchanged."
+  }
+}
